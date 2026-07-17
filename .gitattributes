@@ -1,3 +1,9 @@
 Software/YVIO[[:space:]]Partytime.zip filter=lfs diff=lfs merge=lfs -text
 Software/Freibeuter_der_Karibik_1.1_Setup.exe filter=lfs diff=lfs merge=lfs -text
 Software/freibeuter_extracted.zip filter=lfs diff=lfs merge=lfs -text
+Panel/GenerativeFill_CMYK.psd filter=lfs diff=lfs merge=lfs -text
+Panel/GenerativeFill_CMYK.ai filter=lfs diff=lfs merge=lfs -text
+Panel/GenerativeFill.psd filter=lfs diff=lfs merge=lfs -text
+Panel/Export/Bitmap_With_Cutline_CMYK.zip filter=lfs diff=lfs merge=lfs -text
+Panel/Export/Bitmap_Only_CMYK.7z filter=lfs diff=lfs merge=lfs -text
+Panel/Export/Bitmap_With_Cutline_CMYK.ai filter=lfs diff=lfs merge=lfs -text
