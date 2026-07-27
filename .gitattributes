@@ -12,3 +12,5 @@ Cardboard/Player_Board/Player_Panel.psd filter=lfs diff=lfs merge=lfs -text
 Gameboard/Coil[[:space:]]Analysis filter=lfs diff=lfs merge=lfs -text
 Gameboard/Prototype_PCB/Yvio_FDK_Prototype_PCB_V1.0.PcbDoc filter=lfs diff=lfs merge=lfs -text
 Gameboard/Coil[[:space:]]Analysis.ai filter=lfs diff=lfs merge=lfs -text
+Gameboard/Prototype_PCB/Prototype_PCB.psd filter=lfs diff=lfs merge=lfs -text
+Gameboard/Prototype_PCB/History/Yvio_FDK_Prototype_PCB_V1.0.~(1).PcbDoc.Zip filter=lfs diff=lfs merge=lfs -text
