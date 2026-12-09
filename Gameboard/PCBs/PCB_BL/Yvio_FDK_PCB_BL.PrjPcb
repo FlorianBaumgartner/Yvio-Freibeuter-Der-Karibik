@@ -84,6 +84,23 @@ GenerateClassCluster=0
 DocumentUniqueId=WTSYTXXX
 
 [Document3]
+DocumentPath=Yvio_FDK_PCB_BL_V1.0.SchDoc
+AnnotationEnabled=1
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=0
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=0
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=XFJGFDSM
+
+[Document4]
 DocumentPath=Yvio_FDK_PCB_BL_V1.0.PcbDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -100,22 +117,9 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=TVGQVLDX
 
-[Document4]
-DocumentPath=Yvio_FDK_PCB_BL_V1.0.SchDoc
-AnnotationEnabled=1
-AnnotateStartValue=1
-AnnotationIndexControlEnabled=0
-AnnotateSuffix=
-AnnotateScope=All
-AnnotateOrder=-1
-DoLibraryUpdate=1
-DoDatabaseUpdate=1
-ClassGenCCAutoEnabled=1
-ClassGenCCAutoRoomEnabled=0
-ClassGenNCAutoScope=None
+[GeneratedDocument1]
+DocumentPath=Project Outputs for Yvio_FDK_PCB_BL\Design Rule Check - Yvio_FDK_PCB_BL_V1.html
 DItemRevisionGUID=
-GenerateClassCluster=0
-DocumentUniqueId=XFJGFDSM
 
 [SearchPath1]
 Path=..\..\..\..\..\..\Program Files\Altium\Libraries\*.*
