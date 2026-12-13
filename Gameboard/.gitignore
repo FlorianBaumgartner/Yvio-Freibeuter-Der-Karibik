@@ -1,4 +1,15 @@
-*.DS_Store
 *.bkp
-*/__Previews
-*/History
+
+# Generated Altium Designer files
+History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+Trash/
+.Trash/
+*.PrjPcbStructure
+*.PcbDocPreview
+*.SchDocPreview
+*.PcbDoc.Zip
+*.PrjPcb.Zip
+*.SchDoc.Zip
