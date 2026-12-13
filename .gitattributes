@@ -19,6 +19,9 @@ Reference[[:space:]]Images/**/*.avif filter=lfs diff=lfs merge=lfs -text
 SD-Card[[:space:]]Sticker/Yvio_FDK_Sd-Card_Sticker.psd filter=lfs diff=lfs merge=lfs -text
 Gameboard/Graphics/**/*.psd filter=lfs diff=lfs merge=lfs -text
 Gameboard/Graphics/**/*.png filter=lfs diff=lfs merge=lfs -text
+Gameboard/PCBs/*/Yvio_FDK_Gameboard_*.png filter=lfs diff=lfs merge=lfs -text
+Gameboard/PCBs/**/*.PrjPcb whitespace=cr-at-eol,-blank-at-eof
+output/Yvio-ENIG-Vektoren-*/*.pdf -text -diff
 Reconstruction/**/*.png filter=lfs diff=lfs merge=lfs -text
 Reference[[:space:]]Images/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 Reference[[:space:]]Images/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
