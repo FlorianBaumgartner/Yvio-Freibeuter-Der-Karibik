@@ -1,5 +1,7 @@
 # Schiffe für den Vollfarbdruck
 
+[JLC3DP · Material und Druckprüfung](../../bestellanleitung.md#schiffe)
+
 ![Vier gedruckte Schiffe in Frontansicht](../../references/photos/fleet-front.jpg)
 
 Von links nach rechts stehen die grüne Brigantine, die gelbe Karavelle, die rote Kogge und die blaue Galeone. Die schmale Kante am Fuss des blauen Wellensockels trägt jeweils die Spielerfarbe.

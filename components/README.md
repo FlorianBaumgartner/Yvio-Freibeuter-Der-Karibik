@@ -1,5 +1,7 @@
 # Spielmaterial
 
+[Bestellanleitung für das gesamte Spielmaterial](../bestellanleitung.md)
+
 | Teil | Inhalt |
 | --- | --- |
 | [Tableaus und Plättchen](cardboard/README.md) | Einzelmotive, Übersicht, Druckbögen und Schnittlinien |

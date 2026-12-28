@@ -8,6 +8,8 @@ Das Spielbrett für die Yvio-Konsole besteht im Nachbau aus vier bedruckten Leit
 
 **[Wie die Yvio ein Schiff erkennt](board/hardware.md)** · [Spulenkarte und Koordinaten](board/coils/README.md) · [Original und Nachbau](board/artwork/README.md) · [Schiffsfotos und Druckdateien](components/ships/README.md)
 
+**[Bestellanleitung mit Materialien, Stückzahlen und Upload-Dateien](bestellanleitung.md)**
+
 ## Vom Schiff zur Konsole
 
 | [Die vier gedruckten Schiffe](components/ships/README.md) | [Zwölf Spulenpaare im Spielbrett](board/coils/README.md) |

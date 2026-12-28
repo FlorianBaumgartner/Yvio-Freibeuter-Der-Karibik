@@ -1,5 +1,7 @@
 # Platinen und Fertigungsdaten
 
+[JLCPCB · Material, Masse und Farbdruck](../../bestellanleitung.md#spielbrett)
+
 Jeder Quadrant enthält ein eigenes Altium-Projekt, ein EasyEDA-Projekt, eine PNG-Druckgrafik und ein ZIP mit Gerber-, Bohr- und Farbdruckdaten. Die PNGs haben je nach Quadrant 6734 × 6614 oder 6614 × 6734 Pixel. Beim Zusammensetzen die Platinenkontur und Ausrichtung prüfen. Ein quadratischer Zuschnitt kann die Übergänge verändern.
 
 | Position | Altium | EasyEDA | Fertigungsarchiv |

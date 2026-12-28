@@ -1,5 +1,7 @@
 # SD-Kartenetikett
 
+[Vograce und Sticker it · Material und Endformat](../../bestellanleitung.md#sd-etikett)
+
 <img src="../../references/photos/sd-labels.jpg" alt="Blaue SD-Karte mit aufgeklebtem Freibeuter-Etikett neben den losen Aufklebern" width="320">
 
 Die Schnittkontur ist ein Rechteck mit abgerundeten Ecken. Beim Aufkleben liegt das Schiff oben und das gelbe Feld mit dem Yvio-Logo unten.
