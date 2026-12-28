@@ -6,13 +6,21 @@ Das Spielbrett für die Yvio-Konsole besteht im Nachbau aus vier bedruckten Leit
 | :---: | :---: | :---: |
 | ![Geöffnete Konsole mit ringförmig angeordneten Spulen](references/photos/console-coil-board.jpg) | ![Einzelne Testplatine mit Farbverlauf und Positionsmarken](references/photos/prototype-test-tile.jpg) | ![Nachbau mit der Yvio-Konsole in der Brettmitte](references/photos/board-assembled.jpg) |
 
-[Original und restaurierte Karte vergleichen](board/artwork/README.md) · [Schiffsmodelle und erste Drucke ansehen](components/ships/README.md)
+**[Wie die Yvio ein Schiff erkennt](board/hardware.md)** · [Spulenkarte und Koordinaten](board/coils/README.md) · [Original und Nachbau](board/artwork/README.md) · [Schiffsfotos und Druckdateien](components/ships/README.md)
+
+## Vom Schiff zur Konsole
+
+| [Die vier gedruckten Schiffe](components/ships/README.md) | [Zwölf Spulenpaare im Spielbrett](board/coils/README.md) |
+| :---: | :---: |
+| [![Grüne Brigantine, gelbe Karavelle, rote Kogge und blaue Galeone](references/photos/fleet-front.jpg)](components/ships/README.md) | [![Spulenpositionen unter der Konsole und an den acht Häfen und vier Warenfeldern](board/coils/field-map.svg)](board/coils/README.md) |
+
+Unter jedem der acht Häfen und vier Warenfelder liegt eine grosse Spule. Zwei Leiterbahnen verbinden sie mit einer kleinen Spule unter der Konsole. Die [Hardware-Dokumentation](board/hardware.md) verfolgt diesen Weg am Beispiel Cartagena und zeigt, was sich aus der Elektronik über die Erkennung ableiten lässt.
 
 ## Einstieg
 
 | Vorhaben | Hier beginnen |
 | --- | --- |
-| Das 56 × 56 cm grosse Brett nachvollziehen | [Aufbau und Orientierung](board/README.md) · [Spulenbelegung](board/coils/coil-mapping.png) |
+| Das 56 × 56 cm grosse Brett nachvollziehen | [Aufbau und Orientierung](board/README.md) · [Lage aller Spulenpaare](board/coils/field-map.svg) |
 | Eine der vier Platinen öffnen | [Altium, EasyEDA und Gerber-Daten](board/pcbs/README.md) |
 | Spielmaterial drucken | [Tableaus und Plättchen](components/cardboard/mb-print/README.md) · [Schiffe](components/ships/README.md) · [weitere Teile](components/README.md) |
 | Vorlagen mit den Entwürfen vergleichen | [Fotos, Scans und Bildquellen](references/README.md) |

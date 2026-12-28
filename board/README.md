@@ -6,6 +6,8 @@ Die Gesamtkarte misst im Entwurf 560 × 560 mm. Die Konsole sitzt dort, wo die v
 | :---: | :---: |
 | ![Das bedruckte Brett mit aufgesetzter Konsole](../references/photos/board-assembled.jpg) | ![Fuge im blauen Meer oberhalb der Figur von Kingstown](../references/photos/board-kingstown-joint.jpg) |
 
+[Wie die Spulen mit der Konsole zusammenarbeiten](hardware.md) · [Lageplan mit allen zwölf Spulenpaaren](coils/README.md)
+
 ## Orientierung
 
 Die Himmelsrichtungen der entzerrten Bilder entsprechen den Positionen der Platinen bei Blick auf die bedruckte Seite.
