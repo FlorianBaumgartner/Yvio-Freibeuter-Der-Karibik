@@ -83,6 +83,8 @@ Leg bei [MB Print](https://mbprint.pl/en/product/tokens/) zwei Artikel mit **2 m
 | Tableaus | [Graphics](components/cardboard/mb-print/Yvio_FDK_Tableaus_Graphics.pdf) | [Cut](components/cardboard/mb-print/Yvio_FDK_Tableaus_Cut.pdf) | [PDF](components/cardboard/mb-print/Yvio_FDK_Tableaus.pdf) | 4 Tableaus à 130 × 200 mm, Rückseite blau |
 | Plättchen | [Graphics](components/cardboard/mb-print/Yvio_FDK_Tokens_Graphics.pdf) | [Cut](components/cardboard/mb-print/Yvio_FDK_Tokens_Cut.pdf) | [PDF](components/cardboard/mb-print/Yvio_FDK_Tokens.pdf) | 263 Teile einschliesslich Münzen |
 
+Für ein Spiel reicht je ein Bogen. Bei der [Bestellung für den Nachbau](kosten.md#kartonbögen-von-mb-print) wurde der Bogen mit Münzen und Plättchen zweimal gedruckt, der Bogen mit den vier Tableaus einmal.
+
 1. Lass das Seitenformat der [MB-Print-Vorlage](components/cardboard/mb-print/szablon_zetony.pdf) unverändert. Die PDFs messen mit Rand etwa 336,35 × 493,35 mm, der innere Rahmen 310 × 467 mm. Bei Anpassung an A3 werden die Teile zu klein.
 2. Leg Druckmotiv und Schnitt mit identischem Seitenursprung übereinander. Die [kombinierten PDFs](components/cardboard/mb-print/README.md) zeigen die Sollposition. Die Konturlinien dienen nur zum Schneiden.
 3. Für die Kontrolle der Rückseite spiegelst du eine **Kopie** der zweiten Schnittseite horizontal und legst sie auf die erste. Die Konturen müssen sich decken. Schick die gelieferten PDFs unverändert an die Druckerei.

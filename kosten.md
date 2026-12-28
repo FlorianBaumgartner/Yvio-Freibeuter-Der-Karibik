@@ -23,12 +23,18 @@ Von Juli bis Dezember 2026 fielen insgesamt **512,55 USD, 129,52 EUR und 96,75 C
 | [SD-Etiketten](bestellanleitung.md#sd-etikett) · Vograce | 10 Stück | 1,72 | 6,89 | – | 8,61 USD | unbekannt |
 | [Spielbrett](bestellanleitung.md#spielbrett) · JLCPCB | 4 Motive à 5 Stück | 237,04 | 71,87 | −8,76 | 300,15 USD | 49,95 |
 | [Schiffe](bestellanleitung.md#schiffe) · JLC3DP | 4 Modelle à 2 Stück | 145,58 | 22,58 | −14,58 | 153,58 USD | 31,39 |
-| [Tableaus und Plättchen](bestellanleitung.md#tableaus-und-plättchen) · MB Print | 3 Bögen | 114,52 | 15,00¹ | – | 129,52 EUR | unbekannt |
+| [Tableaus und Plättchen](bestellanleitung.md#tableaus-und-plättchen) · MB Print | 1 Bogen Tableaus, 2 Bögen Münzen und Plättchen | 114,52 | 15,00¹ | – | 129,52 EUR | unbekannt |
 | [SD-Etiketten](bestellanleitung.md#sd-etikett) · Sticker it | 10 Stück | 7,60 | 7,81 | – | 15,41 CHF | unbekannt |
 
 Ware, Versand und Rabatt stehen in der Währung der jeweiligen Bestellung. Der Auftragsbetrag enthält bereits Versand und Rabatt, soweit bekannt. Bei LCSC liegt nur der Gesamtpreis vor. Unbekannte Kosten fehlen in der Summe.
 
-¹ MB Print berechnete 73,62 EUR für zwei Bögen mit gleichem Schnitt und 40,90 EUR für den dritten Bogen. Die Differenz zum Gesamtpreis ergibt 15,00 EUR für den Versand. Die Bestätigung nennt Priority Shipping ohne Einzelpreis. Aus den Transferlinks geht nicht hervor, welcher Bogen doppelt bestellt wurde.
+¹ MB Print nennt für «Priority Shipping» keinen Einzelpreis. Aus der Differenz zwischen Gesamtbetrag und Warenwert ergeben sich 15,00 EUR Versand.
+
+## Kartonbögen von MB Print
+
+Die beiden [Bögen mit Münzen und Plättchen](components/cardboard/mb-print/Yvio_FDK_Tokens.pdf) kosteten zusammen 73,62 EUR, also 36,81 EUR pro Bogen. Der [Bogen mit den vier Tableaus](components/cardboard/mb-print/Yvio_FDK_Tableaus.pdf) kostete 40,90 EUR.
+
+Für ein Spiel mit je einem Bogen ergeben sich **87,71 EUR** inklusive anteiligem Versand. Dabei sind die 15,00 EUR Versand gleichmässig auf drei Bögen verteilt. Der zweite Bogen mit Münzen und Plättchen kostet damit weitere 41,81 EUR.
 
 ## Schiffe
 
