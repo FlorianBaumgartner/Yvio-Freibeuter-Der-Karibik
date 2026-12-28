@@ -36,9 +36,19 @@ Die Spulen sitzen in vier Gruppen zu je fünf Positionen. Auf der Rückseite wie
 - **Auswahl der Spulen.** IC5 trägt die Kennzeichnung `LVC595A`. Laut [Nexperia-Datenblatt](https://assets.nexperia.com/documents/data-sheet/74LVC595A.pdf) ist der 74LVC595A ein 8-Bit-Schieberegister mit Ausgangsspeicher. Im Foto liegen die Gruppen D45–D47 mit RET57–RET60 und D48–D50 mit RET61–RET64 nebeneinander. Das passt zu einer seriell gesteuerten Spulenauswahl. Welcher Ausgang welche Gruppe schaltet, lässt sich aus dem Foto allein nicht ableiten.
 - **Anzeige und Gehäuse.** Die [Anzeigeplatine](../components/panel/README.md) trägt LED-Reihen in der Mitte und weitere LEDs am Rand. Die blaue Freibeuter-Auflage ordnet ihnen Balken, Spielerfarben und Aktionssymbole zu. Die Laschen legen die Orientierung fest. Die [Gehäuseansicht](../references/scans/console-speaker.jpg) zeigt das Lautsprechergitter neben der runden Bedienfläche. Die sichtbaren Symbole auf der Oberseite sind eine eigene Anordnung und liefern keine Nummerierung für die Spulen am Boden.
 
+## Spulen im Kartonbrett
+
+| Geöffnetes Yvio-Spielbrett | Detail am Konsolenfuss |
+| :---: | :---: |
+| [![Unter der abgelösten Grafik sind oben links kleine Spulen und weiter unten eine grosse Spule sichtbar](coils/board-scan.png)](coils/board-scan.pdf) | [![Freigelegte Spiralen im Karton neben der runden Aussparung und paarweise verlaufende Leiterbahnen](coils/coil-analysis.jpg)](coils/coil-analysis.png) |
+
+Das untersuchte Kartonbrett stammt aus einem anderen Yvio-Spiel. Oben links im Scan liegen die kleinen Spulen dicht um die Aussparung für den Konsolenfuss. Weiter unten ist am Rand der abgelösten Grafik eine grosse Feldspule zu erkennen. Die grünen Streifen machen die Wege der Leiterbahnpaare sichtbar.
+
+**Wickelrichtung.** In der [Handskizze](../references/photos/coil-pair-sketch.jpg) wechseln sich rechts- und linksdrehende Spiralen stellenweise ab. Die fünf grossen Spulen sind der Reihe nach mit **R, L, R, R, L** markiert. Die beiden aufeinanderfolgenden R zeigen, dass das Muster Ausnahmen hat. Für die Erkennung scheint die Wickelrichtung im untersuchten Aufbau keine entscheidende Rolle zu spielen. Ein direkter Vergleich mit umgekehrter Wicklung am selben Feld steht noch aus.
+
 ## Vom freigelegten Brett zum Nachbau
 
-1. **Leiterbahnen freilegen.** Im [Detail des untersuchten Spielbretts](coils/coil-analysis.png) sind kleine Spiralen neben einem Ausschnitt für den Konsolenfuss zu sehen. Die Leiterbahnen verlassen die Spiralen paarweise. Die [Handskizze](../references/photos/coil-pair-sketch.jpg) hält die Verbindung mit den grossen Spiralen und Beobachtungen zum Wicklungssinn fest.
+1. **Spulenpaare nachzeichnen.** Jeweils beide Leiterbahnen von der kleinen zur grossen Spule verfolgen. Im [Platinenlayout des Nachbaus](coils/README.md#so-ist-ein-paar-verschaltet) haben alle zwölf Paare dieselbe Anschlussbelegung und alle Spiralen dieselbe Wickelrichtung (`Right`).
 2. **Die Mitte ausrichten.** Die [Zeichnung mit den Positionen 1–20](coils/gameboard-coil-reference.pdf) teilt den Spulenkranz entlang der Brettfugen. Pro Viertel liegen drei Spulen weiter aussen und zwei weiter innen. Eine gleichmässige Verteilung auf einem einzigen Kreis würde diese Geometrie verfehlen.
 3. **Alle Positionen zugänglich machen.** Vier um jeweils 90° versetzte [Testplatinen](pcbs/prototype/README.md) bilden zusammen 20 Spulenpaare. Die grossen Kreise sind gut zugänglich. Die Beschriftungen auf den Testplatinen dokumentieren, welcher Ort welcher Nummer zugeordnet wurde. Der Aufbau diente gleichzeitig als Druckprobe für Farben, Schrift und Passung.
 4. **Die Karte bestücken.** Für Freibeuter sind acht Häfen und vier Waren dokumentiert. Die vier [endgültigen Layouts](pcbs/README.md) führen nur diese zwölf Paare bis zu ihren Positionen auf der Karte. So kommen oben links fünf, oben rechts zwei, unten links drei und unten rechts zwei Paare zusammen.

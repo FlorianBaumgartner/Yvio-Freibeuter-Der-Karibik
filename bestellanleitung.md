@@ -5,12 +5,12 @@ Für ein Spiel werden die vier verschiedenen Brettviertel, je ein Schiff in vier
 | Teil | Anbieter | Material und Ausführung | Bedarf pro Spiel |
 | --- | --- | --- | --- |
 | [Spielbrett](#spielbrett) | JLCPCB | FR-4, 1,6 mm, 2 Lagen, weisse Lötstoppmaske, ENIG, Mehrfarbdruck | 1 × UL, UR, BL und BR |
-| [Schiffe](#schiffe) | JLC3DP | WJP Full Color Tough Resin angefragt | 1 × jedes Modell |
+| [Schiffe](#schiffe) | JLC3DP | WJP, Full Color Tough Resin, ohne Oberflächenbehandlung | 1 × jedes Modell |
 | [Tableaus und Plättchen](#tableaus-und-plättchen) | MB Print | 2 mm Buchbinderkarton, beidseitig bedruckt, matt | je 1 Bogen pro Schnittmuster |
 | [Bedienauflage](#bedienauflage) | LCSC | PET 0,125 mm im Konfigurator, ohne Kleber und Laminierung geplant | 1 × blaues Motiv |
 | [SD-Etikett](#sd-etikett) | Vograce oder Sticker it | Mattes Vinyl im Vograce-Proof | 1 × pro Karte |
 
-Die Mengen in der Tabelle beschreiben den Bedarf. Die damaligen Aufträge hatten unterschiedliche Auflagen. Bei den Schiffen und der Folie sind einige Einstellungen nur bis zur Anfrage oder Bemusterung belegt.
+Die Tabelle zeigt den Bedarf für ein Spiel. Die [Kostenübersicht](kosten.md) führt die tatsächlich bestellten Mengen samt Versand, Rabatten und Einfuhr auf. Bei der Folie sind einige Einstellungen nur bis zur Bemusterung belegt.
 
 **Dateien laden.** Nach einem Klon mit übersprungenem Git-LFS-Download die Druckdaten mit `git lfs pull --include="components/panel/print/**"` nachladen. Bei allen Druckaufträgen gilt Massstab 1:1. Die Kontur bestimmt die fertige Grösse. Beschnitt, Seitenrand und Passmarken bleiben ausserhalb des Endformats.
 
@@ -31,11 +31,13 @@ Die Grundfläche jedes Viertels ist 280 × 280 mm. Die Nasen ragen etwa 5,05 mm 
 
 | Einstellung | Auswahl für alle vier Positionen |
 | --- | --- |
-| Material und Lagen | FR-4, 2 Layers |
+| Material und Lagen | FR-4, TG135, 2 Layers, 1 oz Aussenkupfer |
 | Lieferform | Einzelplatine, ein Motiv pro ZIP, ohne Bestückung |
 | Dicke | 1,6 mm |
 | PCB Color | White |
-| Surface Finish | ENIG |
+| Surface Finish | ENIG, 1 µin Gold |
+| Via Covering | Tented |
+| Electrical Test | Flying Probe Fully Test |
 | Silkscreen Technology | EasyEDA Multi-color Silkscreen, Kartengrafik oben |
 | Bestellnummer | Keine aufgedruckte Auftragsnummer, Option zur Entfernung aktivieren |
 | Menge im Projekt | Je 5 Stück, insgesamt 20 Platinen für 5 Bretter |
@@ -47,7 +49,7 @@ Die Grundfläche jedes Viertels ist 280 × 280 mm. Die Nasen ragen etwa 5,05 mm 
 3. Die Karte an den Fugen gedanklich zusammensetzen. Der Strudel liegt in der Mitte, die vier Warenfelder liegen links. Die [Spulenkarte](board/coils/field-map.svg) hilft bei der Orientierung.
 4. Die Gerber-Dateien der oberen Lötstoppmaske enthalten in UL und UR je drei, in BL und BR je zwei Flächenregionen. Für die [Goldakzente](board/enig-v6/README.md) in der Fertigungsansicht prüfen, ob dort Kupfer freiliegt und die Druckfarbe es ausspart.
 
-Die genaue Kupferstärke und Goldschichtdicke sind im dokumentierten Warenkorb nicht eindeutig belegt. Bei einer Neuauflage die Werte im Angebot festhalten. Vor einer grösseren Serie zuerst die mechanische Passung und die [Erkennung aller zwölf Felder](board/hardware.md) an einem vollständigen Satz prüfen.
+Die Materialwerte stammen aus den Bestelldetails für BL. Beim Übertragen auf die übrigen Viertel die Optionen einzeln prüfen. Vor einer grösseren Serie zuerst die mechanische Passung und die [Erkennung aller zwölf Felder](board/hardware.md) an einem vollständigen Satz prüfen.
 
 ## Schiffe
 
@@ -61,9 +63,9 @@ Die genaue Kupferstärke und Goldschichtdicke sind im dokumentierten Warenkorb n
 | [Galeone](components/ships/print/galeone-full-color.zip) | Blaue Muschel | 67,69 × 65,90 × 41,62 |
 
 1. Die vier überarbeiteten ZIPs einzeln hochladen. OBJ, MTL und PNG gehören zusammen. Die Dateien unter `v1/` sind der frühere Stand.
-2. Millimeter als Einheit wählen. Die kleinste der drei Gesamtabmessungen muss bei jedem Modell rund 41,62 mm betragen. Bei vertauschten Achsen die drei Werte unabhängig von ihrer Reihenfolge vergleichen.
+2. Millimeter als Einheit wählen. Die Tabelle gibt die Aussenmasse in den OBJ-Modellachsen an. JLC zeigte im Auftrag abweichende Masse an, bei der Brigantine etwa 58 × 55,3 × 47,8 mm. Die Ursache ist offen. Vor einer Skalierung die Ausrichtung in der Vorschau und die Innenkontur des Sockels prüfen.
 3. In der Vorschau die Farbe von Segelmotiv, Wimpel und Sockelrand prüfen. Bei einem grauen Modell erst die Texturverknüpfung klären.
-4. Für die zuletzt angefragte Variante **WJP → Full Color Tough Resin** wählen. Im Projekt waren es zwei Exemplare pro Typ, also acht Schiffe. Das zunächst erwogene PAC-HP Nylon war damals nicht lieferbar. Das erste Angebot führte die Oberflächenoption `Oil Spraying`. Die endgültige Material- und Oberflächenbestätigung für die überarbeiteten Modelle fehlt.
+4. Für die ausgeführte Variante **WJP (Resin) → Full Color Tough Resin → Multicolor → No surface finish** wählen. JLC fertigte zwei Exemplare pro Typ, also acht Schiffe. Das ursprünglich angefragte PAC-HP Nylon war damals nicht lieferbar. Für alle vier Modelle fielen [Zuschläge für spezielle Druckstützen](kosten.md#schiffe) an.
 5. Die Prüfung des Fertigers für jedes Modell einzeln abwarten. Auf geschlossene Hohlräume, dünne Segelkanten, Masten und Wimpel achten. Eine funktionale Öffnung im Sockel vor Änderungen mit dem [Profil des Spielsteins](board/mechanics/Yvio-Spielstein-Seitenprofil.pdf) abgleichen.
 
 **Erfahrung aus der Dateiprüfung.** JLC empfahl für diesen Auftrag mindestens 1 mm Wandstärke, möglichst 2 mm und bei schlanken Teilen mindestens 2 mm. Die markierten Stellen wurden auf etwa 1 mm hin überarbeitet. Auch danach gab es Warnungen. Für diesen Auftrag wurde das Risiko bei dünnen Stellen um 0,8 mm akzeptiert. Daraus lässt sich keine garantierte Fertigungsgrenze ableiten. Bei einer neuen Bestellung die [aktuellen WJP-Regeln](https://jlc3dp.com/help/article/wjp-products-design-guidelines) und die konkrete Prüfung des Modells heranziehen.
@@ -101,7 +103,7 @@ Zwei Artikel mit **2 mm Buchbinderkarton** und **Finish Matt** anlegen. Das sind
 Das Endformat ist **20 × 25 mm mit 1,5 mm Eckenradius**. Mit 2 mm Beschnitt ringsum misst die PDF-Seite 24 × 29 mm. Die Schnittlinie liegt auf jeder Seite 2 mm vom Rand entfernt.
 
 - **Vograce.** Die Freigabeansicht nennt `Custom Die Cut Matte Stickers`, mattes Vinyl, 10 Stück. Die angezeigte Kategorie 1,5 Zoll entspricht 38,1 mm. Vor der Freigabe das tatsächliche Schnittmass von 20 × 25 mm bestätigen lassen. Wegen einer unscharfen AI-Vorschau wurde zusätzlich die [PSD-Datei](components/sd-label/Yvio_FDK_Sd-Card_Sticker.psd) angefordert.
-- **Sticker it.** Beim Öffnen der Illustrator-Datei fehlte eine verknüpfte Grafik. Deshalb [Motiv](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics.pdf), [Schnittkontur](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Cut.pdf) und [Kontrollansicht](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics_Cut.pdf) gemeinsam übergeben. Alternativ beim Speichern der AI alle verknüpften Bilder einbetten. Das bestellte Material bei diesem Anbieter ist nicht belegt.
+- **Sticker it.** Bestellt wurden zehn konturgeschnittene Etiketten. Beim Öffnen der Illustrator-Datei fehlte eine verknüpfte Grafik. Deshalb [Motiv](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics.pdf), [Schnittkontur](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Cut.pdf) und [Kontrollansicht](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics_Cut.pdf) gemeinsam übergeben. Alternativ beim Speichern der AI alle verknüpften Bilder einbetten. Das bestellte Material bei diesem Anbieter ist nicht belegt.
 
 **Englischer Hinweis für die Druckfreigabe**
 

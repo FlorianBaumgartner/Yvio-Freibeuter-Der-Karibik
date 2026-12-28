@@ -41,7 +41,15 @@ Die Koordinaten gelten beim Blick auf die bedruckte Seite. Der Nullpunkt liegt i
 
 ### So ist ein Paar verschaltet
 
-Auf BL gehört A1 zur kleinen und A2 zur grossen Spule von Cartagena. A1 Pin 1 und A2 Pin 2 liegen auf `COIL_1_N`. A1 Pin 2 und A2 Pin 1 liegen auf `COIL_1_P`. Die beiden Spiralen bilden mit den beiden Leiterbahnen einen geschlossenen Kreis. Das Pinmuster ist bei allen zwölf Paaren gleich. P und N bezeichnen die beiden Netze eines Paars. Die [Handskizze](../../references/photos/coil-pair-sketch.jpg) vermerkt verschiedene Wicklungssinne am untersuchten Brett. In den vier Altium-Layouts des Nachbaus tragen dagegen alle Spulen den Bibliothekszusatz `Right`.
+Auf BL gehört A1 zur kleinen und A2 zur grossen Spule von Cartagena. A1 Pin 1 und A2 Pin 2 liegen auf `COIL_1_N`. A1 Pin 2 und A2 Pin 1 liegen auf `COIL_1_P`. Die beiden Spiralen bilden mit den beiden Leiterbahnen einen geschlossenen Kreis. Das Pinmuster ist bei allen zwölf Paaren gleich. P und N bezeichnen die beiden Netze eines Paars.
+
+### Wickelrichtung
+
+[![Freigelegte kleine Spiralen und Leiterbahnpaare im Kartonbrett](coil-analysis.jpg)](../hardware.md#spulen-im-kartonbrett)
+
+Zum Vergleichen die Spiralen von derselben Brettseite aus jeweils von aussen nach innen verfolgen. Bei den fünf grossen Spulen in der [Handskizze](../../references/photos/coil-pair-sketch.jpg) wechselt die Richtung nur teilweise (R, L, R, R, L). Eine feste Abfolge scheint für die Erkennung entbehrlich zu sein. Im Nachbau tragen alle 24 Spiralen den Bibliothekszusatz `Right`. Der [Scan des Kartonbretts und die Beobachtungen zur Wickelrichtung](../hardware.md#spulen-im-kartonbrett) zeigen die Grundlage für diese Einschätzung.
+
+### Masse und Leiterbahnen
 
 | Merkmal der vier Kartenplatinen | Kleine Spule | Grosse Spule |
 | --- | --- | --- |
