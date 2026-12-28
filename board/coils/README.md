@@ -1,28 +1,12 @@
-# Spulen und Spielorte
-
-[Nummerierte Anordnung](gameboard-coil-reference.pdf) · [Zuordnung zu Orten und Waren](coil-mapping.png) · [Markierungen am Brett](coil-markings.jpg)
-
-## Von der Konsole zum Spielfeld
-
-| Platine der Konsole | Nummerierung am Gehäuse | Skizze der Spulenpaare |
-| :---: | :---: | :---: |
-| ![Kreisförmige Leiterbahnen um vier Kontakte](../../references/photos/console-coil-board.jpg) | ![Papierschablone mit den Positionen 1 bis 20 und Ausschnitten für die Füsse](../../references/photos/console-coil-template.jpg) | ![Handskizze mit fünf kleinen und fünf grossen Spulen und ihren Verbindungen](../../references/photos/coil-pair-sketch.jpg) |
-
-Die vier Füsse und der mittlere Ausschnitt geben der Papierschablone ihre Ausrichtung. Die Skizze zeigt, wie jeweils eine kleine Spule unter der Konsole mit einer grösseren am Spielfeld verbunden ist. Der [Scan](board-scan.pdf) und die [Detailansicht](coil-analysis.png) zeigen die freigelegten Leiterbahnen.
-
-![Links die markierten Felder auf der Karte, rechts die Nummern auf den vier Testplatinen](board-prototype-comparison.jpg)
-
-Die [Tabelle](coil-mapping.png) ordnet zwölf der 20 nummerierten Positionen je einen Hafen oder eine Ware zu. Am linken Rand liegen von oben nach unten Getreide (8), Holz (7), Tabak (6) und Rum (5). Die anderen acht belegten Positionen gehören zu den Häfen.
+# Spulenpositionen und Leiterbahnen
 
 ## Spulenpaare im Nachbau
 
-[Funktionsweise und Konsolenelektronik](../hardware.md) · [Lageplan als SVG](field-map.svg)
+Miss vom Schnittpunkt der beiden Fugen aus. Schau dabei auf die bedruckte Seite. X zählt nach rechts, Y nach oben. Für Cartagena bei **−63 / −124 mm** gehst du also 63 mm nach links und 124 mm nach unten. Dort liegt die Mitte der grossen Spule.
 
-Die Konsole hat 20 Spulen. Im Brett für Freibeuter sind zwölf Positionen mit je zwei zusätzlichen Spulen belegt. Die Positionen **2, 4, 12, 13, 14, 17, 19 und 20** bleiben in den vier Layouts frei. Bei einem anderen Yvio-Spiel kann die Belegung anders ausfallen.
+[![Positionen der zwölf grossen und kleinen Spulen](field-map.svg)](field-map.svg)
 
-![Spielorte mit Positionen der zugehörigen kleinen Spulen in der Mitte](field-map.svg)
-
-Die Koordinaten gelten beim Blick auf die bedruckte Seite. Der Nullpunkt liegt im Schnittpunkt der Fugen. Positive X-Werte zeigen nach rechts, positive Y-Werte nach oben. Alle Werte sind Mittelpunkte in Millimetern, gerundet auf zwei Nachkommastellen. Die Bauteilnummern beginnen auf jeder Platine wieder bei A1.
+Alle Koordinaten sind Mittelpunkte in mm. Die Bauteilnummern beginnen auf jeder Platine wieder bei A1. Verwende deshalb immer das Kürzel der Platine zusammen mit der Bauteilnummer.
 
 | Nr. | Feld | Platine | Klein → gross | Klein X / Y | Gross X / Y |
 | ---: | --- | :---: | :---: | ---: | ---: |
@@ -39,15 +23,16 @@ Die Koordinaten gelten beim Blick auf die bedruckte Seite. Der Nullpunkt liegt i
 | 16 | Kingstown | BR | A1 → A2 | 50,87 / -10,80 | 212,00 / -110,00 |
 | 18 | Curaçao | BR | A3 → A4 | 36,77 / -36,77 | 96,10 / -97,24 |
 
+Von den 20 Positionen der Yvio bleiben bei Freibeuter **2, 4, 12, 13, 14, 17, 19 und 20** frei. Die [Konsolenelektronik](../hardware.md) sitzt über den kleinen Spulen.
+
 ### So ist ein Paar verschaltet
 
-Auf BL gehört A1 zur kleinen und A2 zur grossen Spule von Cartagena. A1 Pin 1 und A2 Pin 2 liegen auf `COIL_1_N`. A1 Pin 2 und A2 Pin 1 liegen auf `COIL_1_P`. Die beiden Spiralen bilden mit den beiden Leiterbahnen einen geschlossenen Kreis. Das Pinmuster ist bei allen zwölf Paaren gleich. P und N bezeichnen die beiden Netze eines Paars.
+Auf BL bilden A1 und A2 den Stromkreis für Cartagena. Alle zwölf Paare folgen demselben Schema. Die Zahl im Netznamen entspricht der Feldnummer in der Tabelle.
 
-### Wickelrichtung
-
-[![Freigelegte kleine Spiralen und Leiterbahnpaare im Kartonbrett](coil-analysis.jpg)](../hardware.md#spulen-im-kartonbrett)
-
-Zum Vergleichen die Spiralen von derselben Brettseite aus jeweils von aussen nach innen verfolgen. Bei den fünf grossen Spulen in der [Handskizze](../../references/photos/coil-pair-sketch.jpg) zum [Kartonbrett](../hardware.md#spulen-im-kartonbrett) wechselt die Richtung nur teilweise (R, L, R, R, L). Im Nachbau tragen alle 24 Spiralen den Bibliothekszusatz `Right`. Die [Erkennung im Spielbetrieb](../hardware.md#ergebnis-im-spielbetrieb) funktioniert auch ohne den Wechsel der Wickelrichtung.
+| Netz | Kleine Spule A1 | Grosse Spule A2 |
+| --- | --- | --- |
+| `COIL_1_N` | Pin 1 | Pin 2 |
+| `COIL_1_P` | Pin 2 | Pin 1 |
 
 ### Masse und Leiterbahnen
 
@@ -59,20 +44,35 @@ Zum Vergleichen die Spiralen von derselben Brettseite aus jeweils von aussen nac
 | Breite der Leiterbahnen | 0,35 mm | 0,35 mm |
 | Rückführung | 2 Vias, Bohrung 0,30 mm | 2 Vias, Bohrung 0,30 mm |
 
-Die Spiralen und die langen Verbindungsleitungen liegen oben. Der innere Anschluss jeder Spirale gelangt über ein Via auf die Rückseite, unter den Windungen hindurch und über ein zweites Via zurück nach oben. Das ergibt 48 Vias für 24 Spiralen. In der Datei `Gerber_BottomLayer.GBL` sind diese kurzen Brücken besonders gut zu erkennen.
+Öffne `Gerber_BottomLayer.GBL`, um die kurzen Brücken unter den Spiralen zu sehen. Der innere Anschluss wechselt durch ein Via auf die Unterseite, läuft unter den Windungen hindurch und kehrt durch das zweite Via nach oben zurück. Die Spiralen und die langen Verbindungen liegen oben.
 
-### Zuordnung nachprüfen
+### Wickelrichtung
 
-1. In den [vier Fertigungsarchiven](../pcbs/README.md) jeweils `FlyingProbeTesting.json` öffnen. Die Tabelle `components.rows` enthält Bauteilnummer, X, Y und Drehwinkel. Eine Koordinate in mil entspricht dem Tabellenwert in der Datei mal 0,0254 mm.
-2. Unter `pins.rows` die beiden Pins desselben Bauteils suchen. Der Zahlenteil von `COIL_1_N` ergibt beispielsweise die Position 1. Der Ortsname stammt aus der [Belegungstabelle](coil-mapping.png).
-3. In der jeweiligen `_ASCII.PcbDoc` unter `RECORD=Component` die Felder `SOURCEDESIGNATOR` und `PATTERN` vergleichen. Vor der Umrechnung der Altium-Koordinaten `ORIGINX` bzw. `ORIGINY` aus `RECORD=Board` abziehen.
-4. Die Via-Bohrungen in `Drill_PTH_Through_Via.DRL` zählen. UL hat 20, UR 8, BL 12 und BR 8. Die [Prototyp-Platine](../pcbs/prototype/README.md) gehört zu einem früheren Stand und ist in dieser Summe nicht enthalten.
+[![Freigelegte kleine Spiralen und Leiterbahnpaare im Kartonbrett](coil-analysis.jpg)](../hardware.md#spulen-im-kartonbrett)
 
-Der Abgleich bestätigt Positionen, Pinbelegung und Entwurfsmasse. Für Induktivität, Resonanzfrequenz, Lesereichweite und zulässigen Versatz enthält das Archiv keine Messwerte.
+Verfolge jede Spirale von aussen nach innen und schau dabei immer auf dieselbe Brettseite. In der [Skizze](../../references/photos/coil-pair-sketch.jpg) des [Kartonbretts](../hardware.md#spulen-im-kartonbrett) steht R, L, R, R, L. Im Nachbau haben alle 24 Footprints die Richtung `Right`. Ein Wechsel ist für die [Erkennung in diesem Aufbau](../hardware.md#ergebnis-im-spielbetrieb) nicht nötig.
 
-## Dateien bearbeiten
+## Positionen mit der Schablone vergleichen
 
-- Die Analyse liegt als [draw.io-Diagramm](coil-analysis.drawio), Illustrator- und Photoshop-Datei vor. Alle drei verwenden den Stamm `coil-analysis`.
-- [coils.dxf](coils.dxf) verweist relativ auf [coil-overlay.png](coil-overlay.png). Beide Dateien beim Kopieren im selben Ordner lassen.
-- Der einzelne Spulenentwurf liegt als [AI](coil-design.ai) und [DXF](coil-design.dxf) vor.
-- [archimedean-spiral.jsx](archimedean-spiral.jsx) in Illustrator 2026 über **Datei → Skripten → Anderes Skript** ausführen. Der offene Bézierpfad wird in Millimetern parametrisiert. Der Durchmesser bezieht sich auf die Pfadmitte. Für die sichtbare Aussenkante kommt etwa eine Strichbreite hinzu.
+| Platine der Konsole | Nummerierung am Gehäuse | Skizze der Spulenpaare |
+| :---: | :---: | :---: |
+| ![Kreisförmige Leiterbahnen um vier Kontakte](../../references/photos/console-coil-board.jpg) | ![Papierschablone mit den Positionen 1 bis 20 und Ausschnitten für die Füsse](../../references/photos/console-coil-template.jpg) | ![Handskizze mit fünf kleinen und fünf grossen Spulen und ihren Verbindungen](../../references/photos/coil-pair-sketch.jpg) |
+
+Richte die [nummerierte Schablone](gameboard-coil-reference.pdf) an den vier Füssen und am mittleren Ausschnitt aus. Der [Scan](board-scan.pdf) und die [Detailansicht](coil-analysis.png) zeigen die Leiterbahnen im Karton. Vergleiche die [Markierungen](coil-markings.jpg) mit der [Zuordnung der Spielorte](coil-mapping.png). Die vier Waren am linken Rand haben von oben nach unten die Nummern 8, 7, 6 und 5.
+
+![Links die markierten Felder auf der Karte, rechts die Nummern auf den vier Testplatinen](board-prototype-comparison.jpg)
+
+## Gerber und Altium abgleichen
+
+1. Öffne `FlyingProbeTesting.json` in jedem der [vier ZIPs](../pcbs/README.md). Unter `components.rows` stehen Bauteilnummer, X, Y und Drehwinkel. Multipliziere die Koordinaten in mil mit 0,0254 für mm.
+2. Suche unter `pins.rows` beide Pins und lies die Nummer aus dem Netznamen ab. Vergleiche sie mit der Tabelle oben.
+3. Suche in `_ASCII.PcbDoc` nach `RECORD=Component`. `SOURCEDESIGNATOR` und `PATTERN` geben Bauteil und Footprint an. Zieh vor der Umrechnung `ORIGINX` und `ORIGINY` aus `RECORD=Board` von den jeweiligen Koordinaten ab.
+4. Zähle in `Drill_PTH_Through_Via.DRL` die Bohrungen. UL hat 20, UR 8, BL 12 und BR 8. Das ergibt 48 Vias für 24 Spiralen. Die [Testplatine](../pcbs/prototype/README.md) hat ein eigenes Layout.
+
+Für Induktivität, Resonanzfrequenz, Lesereichweite und zulässigen Versatz liegen keine Messwerte vor.
+
+## Spulen zeichnen
+
+- Öffne [coil-analysis.drawio](coil-analysis.drawio) für die Skizze. Gleichnamige Dateien gibt es für Illustrator und Photoshop.
+- Lass [coils.dxf](coils.dxf) und [coil-overlay.png](coil-overlay.png) im selben Ordner, damit die relative Bildverknüpfung funktioniert.
+- Für eine einzelne Spirale gibt es [AI](coil-design.ai) und [DXF](coil-design.dxf). In Illustrator 2026 kannst du über **Datei → Skripten → Anderes Skript** mit [archimedean-spiral.jsx](archimedean-spiral.jsx) einen offenen Bézierpfad in mm erzeugen. Der Durchmesser gilt für die Pfadmitte. Der Aussendurchmesser ist etwa eine Strichbreite grösser.

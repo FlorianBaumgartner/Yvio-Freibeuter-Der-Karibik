@@ -1,24 +1,22 @@
-# Freibeuter der Karibik nachbauen und bestellen
+# Teile bestellen
 
-Für ein Spiel werden die vier verschiedenen Brettviertel, je ein Schiff in vier Farben, ein Satz Tableaus und Plättchen sowie eine Bedienauflage benötigt. Das SD-Etikett ist optional. Die Konsole, die elektronisch erkennbaren Spielsteine und eine funktionierende Spielkarte müssen separat vorhanden sein. Die Druckaufträge liefern die mechanischen und grafischen Teile.
+Für ein Spiel brauchst du vier verschiedene Platinen, vier Schiffe, zwei Kartonbögen und eine blaue Folie. Die Konsole, vier Yvio-Spielsteine und die [SD-Karte](software/README.md) kommen separat dazu.
 
 | Teil | Anbieter | Material und Ausführung | Bedarf pro Spiel |
 | --- | --- | --- | --- |
 | [Spielbrett](#spielbrett) | JLCPCB | FR-4, 1,6 mm, 2 Lagen, weisse Lötstoppmaske, ENIG, Mehrfarbdruck | 1 × UL, UR, BL und BR |
 | [Schiffe](#schiffe) | JLC3DP | WJP, Full Color Tough Resin, ohne Oberflächenbehandlung | 1 × jedes Modell |
 | [Tableaus und Plättchen](#tableaus-und-plättchen) | MB Print | 2 mm Buchbinderkarton, beidseitig bedruckt, matt | je 1 Bogen pro Schnittmuster |
-| [Bedienauflage](#bedienauflage) | LCSC | PET 0,125 mm im Konfigurator, ohne Kleber und Laminierung geplant | 1 × blaues Motiv |
-| [SD-Etikett](#sd-etikett) | Vograce oder Sticker it | Mattes Vinyl im Vograce-Proof | 1 × pro Karte |
+| [Bedienauflage](#bedienauflage) | LCSC | PET, 0,125 mm angefragt | 1 × blaues Motiv |
+| [SD-Etikett](#sd-etikett) | Vograce oder Sticker it | Mattes Vinyl bei Vograce | 1 × pro Karte |
 
-Die Tabelle zeigt den Bedarf für ein Spiel. Die [Kostenübersicht](kosten.md) führt die tatsächlich bestellten Mengen samt Versand, Rabatten und Einfuhr auf. Bei der Folie sind einige Einstellungen nur bis zur Bemusterung belegt.
-
-**Dateien laden.** Nach einem Klon mit übersprungenem Git-LFS-Download die Druckdaten mit `git lfs pull --include="components/panel/print/**"` nachladen. Bei allen Druckaufträgen gilt Massstab 1:1. Die Kontur bestimmt die fertige Grösse. Beschnitt, Seitenrand und Passmarken bleiben ausserhalb des Endformats.
+Die Stückzahlen oben gelten für **ein Spiel**. In der [Kostenübersicht](kosten.md) stehen die tatsächlich bestellten Mengen. Lade ZIPs auf GitHub über **Download raw file** herunter. Falls das Paket für die Folie nur wenige Bytes gross ist, lade es mit [Git LFS](README.md#dateien-herunterladen) nach.
 
 ## Spielbrett
 
-[Bei JLCPCB kalkulieren](https://jlcpcb.com/quote) · [Anleitung zum EasyEDA-Mehrfarbdruck](https://jlcpcb.com/help/article/how-to-design-multi-color-silkscreen-using-easyeda) · [Ansicht des aufgebauten Bretts](references/photos/board-assembled.jpg)
+### 1. Vier Platinen bei JLCPCB anlegen
 
-**Vier getrennte Artikel anlegen.** Jedes ZIP vollständig und unverändert hochladen. Die internen Dateinamen wiederholen sich. Beim Zusammenkopieren würden sich die Lagen verschiedener Brettviertel überschreiben.
+Öffne den [PCB-Konfigurator](https://jlcpcb.com/quote) und lade pro Position **ein komplettes ZIP** hoch. Die Dateien darin haben bei allen vier Platinen dieselben Namen. Beim Entpacken in einen gemeinsamen Ordner würden sie einander überschreiben.
 
 | ZIP | Lage von oben | Aussenmass mit Verbindungsnasen, ca. | Prüfpunkte auf der Karte |
 | --- | --- | --- | --- |
@@ -27,7 +25,9 @@ Die Tabelle zeigt den Bedarf für ein Spiel. Die [Kostenübersicht](kosten.md) f
 | [BL](board/pcbs/bl/Gerber_Color_Yvio_FDK_PCB_BL.zip) | unten links | 280 × 285,05 mm | Rum, Prinzapolca, Cartagena |
 | [BR](board/pcbs/br/Gerber_Color_Yvio_FDK_PCB_BR.zip) | unten rechts | 285,05 × 280 mm | Kingstown, Curaçao |
 
-Die Grundfläche jedes Viertels ist 280 × 280 mm. Die Nasen ragen etwa 5,05 mm über eine Kante hinaus und greifen in die Nachbarplatine. Deshalb ist eine Richtung im Gerber-Umriss grösser. Die zusammengesetzte Karte bleibt 560 × 560 mm gross.
+Jedes Viertel deckt 280 × 280 mm ab. Die Verbindungsnasen ragen 5,05 mm über den Rand hinaus. Behalte beim Upload das Mass von rund 285 mm für die längere Seite bei. Die Nasen verschwinden beim [Zusammenstecken](references/photos/board-assembled.jpg) in der Nachbarplatine.
+
+### 2. Fertigungsoptionen einstellen
 
 | Einstellung | Auswahl für alle vier Positionen |
 | --- | --- |
@@ -42,18 +42,22 @@ Die Grundfläche jedes Viertels ist 280 × 280 mm. Die Nasen ragen etwa 5,05 mm 
 | Bestellnummer | Keine aufgedruckte Auftragsnummer, Option zur Entfernung aktivieren |
 | Menge im Projekt | Je 5 Stück, insgesamt 20 Platinen für 5 Bretter |
 
-**Vor der Freigabe**
+Die Einstellungen stammen aus der Bestellung für BL. Kontrolliere sie für alle vier Positionen im Warenkorb. Bei fünf Stück je Position erhältst du fünf komplette Bretter.
 
-1. In der Vorschau die Verbindungsnasen, die passenden Aussparungen und das runde Loch für den Konsolenfuss prüfen. Ein auf 280 × 280 mm beschnittener Umriss wäre falsch.
-2. Prüfen, ob der Farbdruck erkannt wurde. Die ZIPs enthalten unter anderem `Fabrication_ColorfulTopSilkscreen.FCTS`. Wenn nur Kupfer und einfarbiger Bestückungsdruck angezeigt werden, die Farbvorschau beim Fertiger anfordern.
-3. Die Karte an den Fugen gedanklich zusammensetzen. Der Strudel liegt in der Mitte, die vier Warenfelder liegen links. Die [Spulenkarte](board/coils/field-map.svg) hilft bei der Orientierung.
-4. Die Gerber-Dateien der oberen Lötstoppmaske enthalten in UL und UR je drei, in BL und BR je zwei Flächenregionen. Für die [Goldakzente](board/enig-v6/README.md) in der Fertigungsansicht prüfen, ob dort Kupfer freiliegt und die Druckfarbe es ausspart.
+### 3. Vorschau kontrollieren
 
-Die Materialwerte stammen aus den Bestelldetails für BL. Beim Übertragen auf die übrigen Viertel die Optionen einzeln prüfen. Vor einer grösseren Serie zuerst die mechanische Passung und die [Erkennung aller zwölf Felder](board/hardware.md) an einem vollständigen Satz prüfen.
+- **Umriss** – In `Gerber_BoardOutlineLayer.GKO` müssen die Nasen, die Aussparungen und ein rundes Loch für den Konsolenfuss zu sehen sein.
+- **Farbdruck** – Die Karte steckt in `Fabrication_ColorfulTopSilkscreen.FCTS`. Zeigt die Vorschau nur Leiterbahnen und einfarbigen Druck, lass dir vor der Freigabe die [Farbansicht](https://jlcpcb.com/help/article/how-to-design-multi-color-silkscreen-using-easyeda) bestätigen.
+- **Ausrichtung** – Vergleiche die vier Motive mit der [Spulenkarte](board/coils/field-map.svg). Alle vier Teile des Strudels müssen an den inneren Ecken liegen.
+- **Gold** – In `Gerber_TopSolderMaskLayer.GTS` haben UL und UR je drei Öffnungen, BL und BR je zwei. Prüfe an den [zehn Stellen](board/enig-v6/README.md), ob das Kupfer frei liegt und der Farbdruck es ausspart.
+
+Teste vor einer grösseren Serie die Passung der vier Teile und die [Erkennung der zwölf Felder](board/hardware.md#eigene-nachbauten-prüfen).
 
 ## Schiffe
 
-[JLC3DP Vollfarbdruck](https://jlc3dp.com/3d-printing/white-jet-process) · [Upload von Farbmodellen](https://jlc3dp.com/help/article/instructions-for-placing-full-color-printing-orders) · [Fotos und alle Modellmasse](components/ships/README.md)
+1. Lade die vier ZIPs einzeln als [Farbmodelle](https://jlc3dp.com/help/article/instructions-for-placing-full-color-printing-orders) hoch. Jedes ZIP enthält OBJ, MTL und PNG.
+2. Wähle bei [JLC3DP](https://jlc3dp.com/3d-printing/white-jet-process) **WJP (Resin) → Full Color Tough Resin → Multicolor → No surface finish**. Bestell für einen Satz jedes Modell einmal.
+3. Stell die Einheit auf **mm** und prüfe das Segelmotiv, die Wimpel und den farbigen Sockelrand in der [Vorschau](components/ships/README.md). Bei einem grauen Modell fehlt meist die Textur.
 
 | Druckpaket | Segelmotiv | Länge × Höhe × Breite in mm |
 | --- | --- | --- |
@@ -62,49 +66,47 @@ Die Materialwerte stammen aus den Bestelldetails für BL. Beim Übertragen auf d
 | [Kogge](components/ships/print/kogge-full-color.zip) | Roter Drache | 54,91 × 58,90 × 41,62 |
 | [Galeone](components/ships/print/galeone-full-color.zip) | Blaue Muschel | 67,69 × 65,90 × 41,62 |
 
-1. Die vier überarbeiteten ZIPs einzeln hochladen. OBJ, MTL und PNG gehören zusammen. Die Dateien unter `v1/` sind der frühere Stand.
-2. Millimeter als Einheit wählen. Die Tabelle gibt die Aussenmasse in den OBJ-Modellachsen an. JLC zeigte im Auftrag abweichende Masse an, bei der Brigantine etwa 58 × 55,3 × 47,8 mm. Die Ursache ist offen. Vor einer Skalierung die Ausrichtung in der Vorschau und die Innenkontur des Sockels prüfen.
-3. In der Vorschau die Farbe von Segelmotiv, Wimpel und Sockelrand prüfen. Bei einem grauen Modell erst die Texturverknüpfung klären.
-4. Für die ausgeführte Variante **WJP (Resin) → Full Color Tough Resin → Multicolor → No surface finish** wählen. JLC fertigte zwei Exemplare pro Typ, also acht Schiffe. Das ursprünglich angefragte PAC-HP Nylon war damals nicht lieferbar. Für alle vier Modelle fielen [Zuschläge für spezielle Druckstützen](kosten.md#schiffe) an.
-5. Die Prüfung des Fertigers für jedes Modell einzeln abwarten. Auf geschlossene Hohlräume, dünne Segelkanten, Masten und Wimpel achten. Eine funktionale Öffnung im Sockel vor Änderungen mit dem [Profil des Spielsteins](board/mechanics/Yvio-Spielstein-Seitenprofil.pdf) abgleichen.
+Die Tabelle folgt den OBJ-Achsen. JLC zeigte für die Brigantine 58 × 55,3 × 47,8 mm an. Der Grund für die Abweichung ist unklar. Prüfe zuerst die Ausrichtung und die [Passung des Spielsteins](board/mechanics/Yvio-Spielstein-Seitenprofil.pdf), bevor du das Modell skalierst. Die Vertiefung im Sockel muss offen bleiben.
 
-**Erfahrung aus der Dateiprüfung.** JLC empfahl für diesen Auftrag mindestens 1 mm Wandstärke, möglichst 2 mm und bei schlanken Teilen mindestens 2 mm. Die markierten Stellen wurden auf etwa 1 mm hin überarbeitet. Auch danach gab es Warnungen. Für diesen Auftrag wurde das Risiko bei dünnen Stellen um 0,8 mm akzeptiert. Daraus lässt sich keine garantierte Fertigungsgrenze ableiten. Bei einer neuen Bestellung die [aktuellen WJP-Regeln](https://jlc3dp.com/help/article/wjp-products-design-guidelines) und die konkrete Prüfung des Modells heranziehen.
+### Dünne Teile und Stützen
+
+JLC empfahl bei diesem Auftrag mindestens 1 mm Wandstärke, möglichst 2 mm und bei schlanken Teilen mindestens 2 mm. Die beanstandeten Stellen wurden auf etwa 1 mm verstärkt. Einzelne Stellen um 0,8 mm blieben auf eigenes Risiko im Druck. Lass Segelkanten, Wimpel und Masten für jedes Schiff nach den [WJP-Vorgaben](https://jlc3dp.com/help/article/wjp-products-design-guidelines) prüfen.
+
+Die Bestellung umfasste zwei Exemplare je Modell. Für alle vier Typen berechnete JLC [spezielle Stützen](kosten.md#schiffe). Das zunächst angefragte PAC-HP Nylon war damals nicht lieferbar.
 
 ## Tableaus und Plättchen
 
-[MB Print · Tokens / Player Boards](https://mbprint.pl/en/product/tokens/) · [Alle Druckdaten und Vorlagen](components/cardboard/mb-print/README.md)
-
-Zwei Artikel mit **2 mm Buchbinderkarton** und **Finish Matt** anlegen. Das sind zwei verschiedene Schnittmuster. Eine zweiseitige PDF beschreibt jeweils Vorder- und Rückseite desselben Bogens.
+Leg bei [MB Print](https://mbprint.pl/en/product/tokens/) zwei Artikel mit **2 mm Buchbinderkarton, beidseitigem Druck und Finish Matt** an. Pro Zeile brauchst du je eine Datei aus den Spalten **Druckmotiv** und **Schnittlinie**. Seite 1 und 2 gehören zur Vorder- und Rückseite desselben Bogens.
 
 | Artikel | Druckmotiv | Schnittlinie | Kontrollansicht | Inhalt eines Bogens |
 | --- | --- | --- | --- | --- |
 | Tableaus | [Graphics](components/cardboard/mb-print/Yvio_FDK_Tableaus_Graphics.pdf) | [Cut](components/cardboard/mb-print/Yvio_FDK_Tableaus_Cut.pdf) | [PDF](components/cardboard/mb-print/Yvio_FDK_Tableaus.pdf) | 4 Tableaus à 130 × 200 mm, Rückseite blau |
 | Plättchen | [Graphics](components/cardboard/mb-print/Yvio_FDK_Tokens_Graphics.pdf) | [Cut](components/cardboard/mb-print/Yvio_FDK_Tokens_Cut.pdf) | [PDF](components/cardboard/mb-print/Yvio_FDK_Tokens.pdf) | 263 Teile einschliesslich Münzen |
 
-- **Format.** Die PDF-Seiten messen ca. 336,35 × 493,35 mm einschliesslich Vorlagenrand. Der innere Rahmen misst 310 × 467 mm. Die [Originalvorlage](components/cardboard/mb-print/szablon_zetony.pdf) beibehalten. Automatische Anpassung an A3 würde alle Teile verkleinern.
-- **Schnittkontrolle.** Der Plättchenbogen enthält 186 Kreise mit 18 mm Durchmesser, 18 Ovale mit 12 × 18 mm, 23 Quadrate mit 15 mm Kantenlänge und je 18 Rechtecke mit 12 × 17 und 20 × 15 mm. Zum Prüfen nur die zweite Schnittseite horizontal spiegeln und über die erste legen. Die Konturen decken sich. Die gelieferten Druckseiten sind bereits angeordnet. Zahlen und Symbole müssen auf beiden Seiten lesbar bleiben.
-- **Übermittlung.** Pro Artikel die beiden zugehörigen PDFs für Motiv und Schnitt zusammen bereitstellen. Die kombinierte Ansicht dient der Kontrolle. Im Projekt wurden die Daten über je einen Transferlink übergeben. MB Print prüfte die Dateien vor der Zahlungsaufforderung. Der Status `On hold` trat in diesem Schritt auf.
-- **Stückzahl.** Im damaligen Auftrag standen zwei Bögen mit einem und ein Bogen mit dem anderen Schnittmuster. Die Zuordnung der damaligen Transferlinks ist nicht eindeutig. Für einen vollständigen Satz je einen der beiden Bögen kalkulieren.
+1. Lass das Seitenformat der [MB-Print-Vorlage](components/cardboard/mb-print/szablon_zetony.pdf) unverändert. Die PDFs messen mit Rand etwa 336,35 × 493,35 mm, der innere Rahmen 310 × 467 mm. Bei Anpassung an A3 werden die Teile zu klein.
+2. Leg Druckmotiv und Schnitt mit identischem Seitenursprung übereinander. Die [kombinierten PDFs](components/cardboard/mb-print/README.md) zeigen die Sollposition. Die Konturlinien dienen nur zum Schneiden.
+3. Für die Kontrolle der Rückseite spiegelst du eine **Kopie** der zweiten Schnittseite horizontal und legst sie auf die erste. Die Konturen müssen sich decken. Schick die gelieferten PDFs unverändert an die Druckerei.
+4. Übermittle pro Artikel beide Dateien zusammen. Beim damaligen Auftrag bekam MB Print je einen Transferlink. Während der Dateiprüfung stand der Auftrag auf `On hold`. Die Zahlungsaufforderung kam anschliessend.
+
+Der Plättchenbogen enthält 186 Kreise (Ø 18 mm), 18 Ovale (12 × 18 mm), 23 Quadrate (15 × 15 mm) und je 18 Rechtecke in 12 × 17 mm und 20 × 15 mm. Das ergibt 263 Teile.
 
 ## Bedienauflage
 
-[LCSC Front Panel](https://www.lcsc.com/front-panel/custom-quote) · [Blaues Druckpaket](components/panel/print/Bitmap_With_Cutline_CMYK.zip) · [Einzelne Schnittkontur](components/panel/print/Cutline_Only.ai) · [Muster auf der Konsole](components/panel/README.md)
+Fordere bei [LCSC Front Panel](https://www.lcsc.com/front-panel/custom-quote) eine **lose, flache PET-Folie mit randlosem Druck** an. Im Konfigurator waren 0,125 mm gewählt, ohne Kleber und ohne zusätzliche Laminierung. Die endgültige Materialstärke ist nicht bestätigt.
 
-1. Eine **lose, flache, randlos bedruckte Folie** anfragen. Bei der Konfiguration war **PET mit 0,125 mm** gewählt. Die Vorgabe war ohne Kleber und ohne zusätzliche Laminierung. Die endgültig gelieferte Folienstärke ist nicht separat bestätigt.
-2. Im ZIP liegen das blaue CMYK-Motiv als PSD, die Schnittkontur als AI und eine kombinierte AI-Datei. Die Schnittkontur einschliesslich der drei Laschen misst rund **118 × 130 mm**. Die 150 × 150 mm grosse Zeichenfläche der kombinierten AI ist grösser. Bei der Produktion die separate Vektorkontur verwenden.
-3. Die [blaue Auflage](references/photos/console-overlay-lit.jpg) als Referenz für die Lichtfelder beilegen. Die rote Linie der Kontrollansicht dient nur dem Schnitt. Die runden Symbole und die mittleren Balken sollen Licht durchlassen und bleiben als Folie erhalten.
-4. Für die Bemusterung wurden die markierten Bereiche mit **70, 75, 80, 85 und 90 %** Transparenz angefragt. Jedes Muster beschriften lassen. Die Prozentwerte sind Einstellungen des Druckdienstleisters. Die tatsächliche Lichtdurchlässigkeit und die endgültige Auswahl sind nicht dokumentiert.
-5. Die [Muster](references/photos/overlay-samples.jpg) auf derselben Konsole bei gleichem Umgebungslicht vergleichen. Unbeleuchtet müssen Symbole und Farben erkennbar bleiben. Beleuchtet sollten einzelne Balken und Spielerfarben klar voneinander zu unterscheiden sein. Für eine Serie den gewählten Musterwert und die Stückzahl identischer Auflagen getrennt angeben.
+1. Lade das [blaue Druckpaket](components/panel/print/Bitmap_With_Cutline_CMYK.zip) hoch. Es enthält das CMYK-Motiv als PSD, die [Schnittkontur](components/panel/print/Cutline_Only.ai) und eine kombinierte AI zur Kontrolle.
+2. Gib als Zuschnitt die Aussenkontur mit allen drei Laschen an, etwa **118 × 130 mm**. Die Zeichenfläche der AI misst 150 × 150 mm. Die rote Linie darf im Druck nicht sichtbar sein.
+3. Leg das [Foto der beleuchteten Folie](references/photos/console-overlay-lit.jpg) bei. Die runden Symbole und die Balken müssen Licht durchlassen. Diese Flächen bleiben geschlossen.
+4. Lass dir Muster mit beschrifteten Transparenzwerten schicken. Angefragt waren **70, 75, 80, 85 und 90 %** für die markierten Bereiche. Das sind Druckeinstellungen. Für die Lichtdurchlässigkeit gibt es keine Messwerte.
+5. Vergleiche die [Muster](references/photos/overlay-samples.jpg) auf derselben [Konsole](components/panel/README.md) bei gleichem Licht. Prüfe zuerst die Symbole bei ausgeschalteten LEDs und dann die einzelnen Balken und Spielerfarben im Betrieb. Gib für die Serie den Wert deines Musters an. Die ursprüngliche Auswahl ist nicht dokumentiert.
 
 ## SD-Etikett
 
-[Vograce · Matte Stickers](https://vograce.com/collections/custom-stickers-format/products/custom-die-cut-matte-stickers) · [Sticker it · Bestellablauf](https://www.stickerit.co/support/how-to-order) · [Bild und Quelldateien](components/sd-label/README.md)
+Das [Etikett](components/sd-label/README.md) ist optional. Bestell **20 × 25 mm mit 1,5 mm Eckenradius**. Die PDF-Seite misst 24 × 29 mm, weil das Motiv rundum 2 mm Beschnitt hat.
 
-Das Endformat ist **20 × 25 mm mit 1,5 mm Eckenradius**. Mit 2 mm Beschnitt ringsum misst die PDF-Seite 24 × 29 mm. Die Schnittlinie liegt auf jeder Seite 2 mm vom Rand entfernt.
+- [Vograce](https://vograce.com/collections/custom-stickers-format/products/custom-die-cut-matte-stickers) – Im Korrekturabzug standen zehn `Custom Die Cut Matte Stickers` aus mattem Vinyl. Die Kategorie 1,5 Zoll entspricht 38,1 mm. Lass dir das tatsächliche Schnittmass bestätigen. Bei unscharfer AI-Vorschau kannst du die [PSD](components/sd-label/Yvio_FDK_Sd-Card_Sticker.psd) nachreichen.
+- [Sticker it](https://www.stickerit.co/support/how-to-order) – Schick [Motiv](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics.pdf), [Schnittkontur](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Cut.pdf) und [Kontrollansicht](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics_Cut.pdf) zusammen. Bei der AI fehlte der Druckerei eine verknüpfte Grafik. Falls du die AI verwendest, bette die Bilder ein. Bestellt waren zehn konturgeschnittene Etiketten. Das Material ist unbekannt.
 
-- **Vograce.** Die Freigabeansicht nennt `Custom Die Cut Matte Stickers`, mattes Vinyl, 10 Stück. Die angezeigte Kategorie 1,5 Zoll entspricht 38,1 mm. Vor der Freigabe das tatsächliche Schnittmass von 20 × 25 mm bestätigen lassen. Wegen einer unscharfen AI-Vorschau wurde zusätzlich die [PSD-Datei](components/sd-label/Yvio_FDK_Sd-Card_Sticker.psd) angefordert.
-- **Sticker it.** Bestellt wurden zehn konturgeschnittene Etiketten. Beim Öffnen der Illustrator-Datei fehlte eine verknüpfte Grafik. Deshalb [Motiv](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics.pdf), [Schnittkontur](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Cut.pdf) und [Kontrollansicht](components/sd-label/Yvio_FDK_Sd-Card_Sticker_Graphics_Cut.pdf) gemeinsam übergeben. Alternativ beim Speichern der AI alle verknüpften Bilder einbetten. Das bestellte Material bei diesem Anbieter ist nicht belegt.
-
-**Englischer Hinweis für die Druckfreigabe**
+### Text für die Druckfreigabe
 
 > Final cut size 20 × 25 mm, corner radius 1.5 mm. The artwork includes 2 mm bleed on each side. Print at 100% scale, edge to edge. Use the contour for cutting only. Please confirm the finished dimensions before production.

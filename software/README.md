@@ -1,10 +1,18 @@
-# Yvio-Software
+# SD-Karte für Freibeuter der Karibik
 
-## SD-Karten im Spielbetrieb
+Mit einer funktionierenden Spielkarte kannst du den [Nachbau direkt testen](../board/README.md#erstes-schiff-testen). Auch die selbst kopierten Karten starten auf der Yvio und laufen im Spiel wie das Original.
 
-Die Yvio-Konsole erkennt die selbst kopierten SD-Karten. «Freibeuter der Karibik» startet damit und läuft auf dem fertigen Nachbau wie auf dem Originalbrett.
+## Neue Karte unter macOS erstellen
 
-## Archivbestand
+Die [Schritt-für-Schritt-Anleitung](docs/create-freibeuter-sd.md) verwendet eine leere 4-GB-Karte und die Dateien aus `freibeuter-extracted.zip`. Du brauchst macOS, Python ab 3.9 und Administratorrechte für das Formatieren und Einhängen.
+
+**Nach der Bestätigung löscht das [Skript](scripts/create_yvio_freibeuter_sd.py) den gesamten gewählten Datenträger.** Nimm die Originalkarte vorher heraus. Die Hilfe kannst du ohne Karte vom Hauptverzeichnis aus aufrufen.
+
+```sh
+python3 software/scripts/create_yvio_freibeuter_sd.py --help
+```
+
+## Inhalt der Archive
 
 | Datei | Inhalt |
 | --- | --- |
@@ -13,21 +21,13 @@ Die Yvio-Konsole erkennt die selbst kopierten SD-Karten. «Freibeuter der Karibi
 | [freibeuter-card.zip](archives/freibeuter-card.zip) | Separater Dateibestand mit `app.elf`, `pirates/` und `System/` |
 | [partytime-card.zip](archives/partytime-card.zip) | Vergleichsmaterial zu Partytime, einschliesslich `party/` und `osup/` |
 
-Die ZIPs enthalten Dateien und Verzeichnisse. Partitionsgrenzen und Bootsektoren einer Originalkarte lassen sich daraus allein nicht ablesen. Die [ELF-Notizen zu Partytime](docs/partytime-elf.md) dokumentieren unter anderem Prüfsummen, Einstiegspunkte und Zeichenketten.
+Das Skript erwartet den Ordner `freibeuter_extracted/` mit `app.elf` und den Unterordnern `menu/`, `osup/`, `pirates/` und `system/`. Es kopiert dessen Inhalt auf die Karte. `freibeuter-card.zip` enthält einen anderen Dateistand. Die ZIPs enthalten weder Bootsektoren noch Partitionsgrenzen.
 
-## SD-Karten unter macOS vorbereiten
+[Partytime](docs/partytime-elf.md) dient zum Vergleich der Verzeichnisstruktur und der ausführbaren Dateien. Für Freibeuter brauchst du daraus keine Dateien.
 
-**Achtung, Datenverlust** · Das [Skript](scripts/create_yvio_freibeuter_sd.py) löscht bei Bestätigung das gesamte gewählte Medium. Es benötigt Python ab 3.9, macOS und für einzelne Schritte Administratorrechte.
+## Sicherheitsabfragen testen
 
-Die Hilfe kann aus dem Repository-Hauptverzeichnis ohne eingelegte Karte aufgerufen werden.
-
-```sh
-python3 software/scripts/create_yvio_freibeuter_sd.py --help
-```
-
-Die [Anleitung zum SD-Skript](docs/create-freibeuter-sd.md) beschreibt das Entpacken, die Geräteprüfung, den Schreibvorgang und den anschliessenden Dateivergleich. Die dort aufgeführten Formatierungsversuche stammen aus der Entwicklung. Entpackte Spielverzeichnisse bleiben lokal.
-
-Die fünf Tests simulieren die Geräteauskunft und blockieren externe Befehle. Sie prüfen die Abbruchbedingungen ohne Zugriff auf eine SD-Karte.
+Die fünf Tests simulieren die Geräteauskunft und blockieren externe Befehle. Sie laufen ohne SD-Karte und prüfen, wann das Skript abbricht.
 
 ```sh
 cd software

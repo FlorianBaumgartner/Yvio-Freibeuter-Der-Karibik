@@ -1,40 +1,10 @@
-# Wie die Yvio ein Schiff auf dem Spielbrett erkennt
+# Wie die Yvio die Spielsteine erkennt
 
-Ein Schiff steht in Cartagena, rund 14 cm von der Brettmitte entfernt. Die Elektronik sitzt in der Mitte. Wie erreicht sie den Hafen? Unter dem Steg liegt eine grosse Spule. Zwei Leiterbahnen verbinden sie mit einer kleinen Spule unter der Konsole. Wer diesen Weg auf der Karte verfolgt, landet bei **Position 1**.
+Stell ein Schiff in Cartagena auf den Steg. Direkt unter dem Spielstein liegt die grosse Spule A2. Zwei Leiterbahnen verbinden sie mit A1 unter dem linken unteren Teil der Konsole. Beide sitzen auf derselben Platine (BL). Der Abstand zwischen Brettmitte und Steg beträgt knapp 14 cm.
 
-![Lage der zwölf Spulenpaare, Häfen in Blau und Waren in Grün](coils/field-map.svg)
+![Acht Häfen in Blau und vier Waren in Grün mit den zugehörigen Spulen unter der Yvio](coils/field-map.svg)
 
-Die Kreise zeigen die Lage und die Nenndurchmesser der **Brettspulen**. Die Linien verbinden jeweils ein Paar und vereinfachen den Leiterbahnverlauf. Die graue Fläche markiert den Bereich unter der Konsole. [Koordinaten, Bauteilnummern und Netzbelegung](coils/README.md)
-
-## Drei Spulen an einem Spielort
-
-| Ort | Was dort sitzt | Aufgabe im Modell der Erkennung |
-| --- | --- | --- |
-| Im Boden der Konsole | Eine von 20 Leiterplattenspulen, mit der Elektronik verbunden | Ein Feld anregen und eine Antwort aufnehmen |
-| Im Brett unter der Konsole | Kleine Spirale, nominal 16 mm, sieben Windungen | Das Feld der darüberliegenden Konsolenspule aufnehmen |
-| Im Brett unter dem Hafen oder Warensymbol | Grosse Spirale, nominal 35 mm, vier Windungen | Das Feld am Spielstein bereitstellen |
-
-**Am Layout belegt** sind die beiden Spiralen im Brett und ihre Verbindung. Das Brett arbeitet passiv. Die vier Platinen haben in den Fertigungsdaten weder eine Stromversorgung noch einen Stecker zur Konsole. Beide Spiralen eines Paars liegen auf derselben Platine. Über die Fugen müssen keine Signale geführt werden.
-
-**Plausibles Funktionsmodell** – Die Elektronik wählt eine Konsolenspule aus. Deren magnetisches Wechselfeld induziert eine Spannung in der kleinen Brettspule. Der Strom im geschlossenen Spulenpaar erzeugt am Hafen wiederum ein Wechselfeld. Ändert ein Transponder im Spielstein seine elektrische Last, kann diese Änderung über dasselbe Paar zur Konsole zurückwirken. Die ausgewählte Spule würde damit den Ort liefern, die Antwort des Spielsteins seine Identität. Das erklärt, wie verschiedene Schiffe nacheinander am selben Steg erkannt werden könnten.
-
-**Offen** bleiben die tatsächliche Schaltfolge, die Art des Transponders, die übertragenen Daten und die Zuordnung zu Spielerfarben. Die Nummern auf der Karte folgen der Projektschablone. Ob die Firmware intern dieselben Nummern verwendet, ist unbekannt.
-
-## Was in der Konsole steckt
-
-| Spulenseite | Bestückungsseite | Anzeige |
-| :---: | :---: | :---: |
-| [![Zwanzig Leiterplattenspulen im Gehäuseboden](../references/photos/console-coil-board.jpg)](../references/scans/console-pcb.pdf) | [![Elektronik der Spulenplatine mit zwei Flachbandleitungen](../references/photos/console-pcb-ribbon.jpg)](../references/photos/console-pcb-ribbon.jpg) | [![LED-Reihen und äussere Gruppen auf der Anzeigeplatine](../references/photos/console-led-matrix.jpg)](../components/panel/README.md) |
-
-Die Spulen sitzen in vier Gruppen zu je fünf Positionen. Auf der Rückseite wiederholen sich rund um die Mitte ähnliche Bauteilgruppen. Zwei Flachbandleitungen sind an **X1** und **X2** angeschlossen. Beim Vergleich der beiden Platinenseiten kehrt sich die Blickrichtung um. Zur Orientierung dienen die Aussparungen im Gehäuse und die [nummerierte Schablone](../references/photos/console-coil-template.jpg).
-
-| IC7 und Q1 zwischen den Steckern und der Spulenelektronik | IC5 und zwei benachbarte Schaltungsgruppen |
-| :---: | :---: |
-| [![IC7 mit Quarz Q1 und Steckern X1 und X2](../references/photos/console-pcb-controller.jpg)](../references/photos/console-pcb-controller.jpg) | [![IC5 neben D45 bis D50 und RET57 bis RET64](../references/photos/console-pcb-detail.jpg)](../references/photos/console-pcb-detail.jpg) |
-
-- **Funkteil.** Die Beschriftung von IC7 lässt sich als `MLX90121` lesen. Daneben trägt Q1 die Markierung `13.56`. Das [Melexis-Datenblatt zum MLX90121, S. 1 und 5](https://media.digikey.com/pdf/Data%20Sheets/Melexis%20PDFs/MLX90121.pdf) beschreibt einen RFID-Sendeempfänger für 13,56 MHz. Die Übereinstimmung spricht für diese Betriebsfrequenz. Eine Frequenzmessung am Brett steht aus.
-- **Auswahl der Spulen.** IC5 trägt die Kennzeichnung `LVC595A`. Laut [Nexperia-Datenblatt](https://assets.nexperia.com/documents/data-sheet/74LVC595A.pdf) ist der 74LVC595A ein 8-Bit-Schieberegister mit Ausgangsspeicher. Im Foto liegen die Gruppen D45–D47 mit RET57–RET60 und D48–D50 mit RET61–RET64 nebeneinander. Das passt zu einer seriell gesteuerten Spulenauswahl. Welcher Ausgang welche Gruppe schaltet, lässt sich aus dem Foto allein nicht ableiten.
-- **Anzeige und Gehäuse.** Die [Anzeigeplatine](../components/panel/README.md) trägt LED-Reihen in der Mitte und weitere LEDs am Rand. Die blaue Freibeuter-Auflage ordnet ihnen Balken, Spielerfarben und Aktionssymbole zu. Die Laschen legen die Orientierung fest. Die [Gehäuseansicht](../references/scans/console-speaker.jpg) zeigt das Lautsprechergitter neben der runden Bedienfläche. Die sichtbaren Symbole auf der Oberseite sind eine eigene Anordnung und liefern keine Nummerierung für die Spulen am Boden.
+Die Linien zeigen, welche Spulen zusammengehören. Den genauen Verlauf der Leiterbahnen findest du im [PCB-Layout](pcbs/README.md). Auf der [Schablone](coils/README.md) hat Cartagena die Nummer **1**.
 
 ## Spulen im Kartonbrett
 
@@ -42,35 +12,77 @@ Die Spulen sitzen in vier Gruppen zu je fünf Positionen. Auf der Rückseite wie
 | :---: | :---: |
 | [![Unter der abgelösten Grafik sind oben links kleine Spulen und weiter unten eine grosse Spule sichtbar](coils/board-scan.png)](coils/board-scan.pdf) | [![Freigelegte Spiralen im Karton neben der runden Aussparung und paarweise verlaufende Leiterbahnen](coils/coil-analysis.jpg)](coils/coil-analysis.png) |
 
-Das untersuchte Kartonbrett stammt aus einem anderen Yvio-Spiel. Oben links im Scan liegen die kleinen Spulen dicht um die Aussparung für den Konsolenfuss. Weiter unten ist am Rand der abgelösten Grafik eine grosse Feldspule zu erkennen. Die grünen Streifen machen die Wege der Leiterbahnpaare sichtbar.
+Für den Scan wurde die bedruckte Schicht eines anderen Yvio-Spiels abgelöst. Oben links liegen mehrere kleine Spiralen neben der runden Aussparung für den Konsolenfuss. Folge den grünen Streifen nach unten bis zum Rand der abgelösten Schicht. Dort ist eine grosse Spirale zu sehen. In der Detailaufnahme lassen sich die beiden Leiterbahnen eines Paars einzeln verfolgen.
 
-**Wickelrichtung.** In der [Handskizze](../references/photos/coil-pair-sketch.jpg) wechseln sich rechts- und linksdrehende Spiralen stellenweise ab. Die fünf grossen Spulen sind der Reihe nach mit **R, L, R, R, L** markiert. Die beiden aufeinanderfolgenden R zeigen, dass das Muster Ausnahmen hat. Im Nachbau sind alle Spiralen rechtsdrehend. Die Erkennung funktioniert damit wie beim Original. Eine alternierende Wickelrichtung ist für diesen Aufbau also nicht erforderlich.
+Die [Handskizze](../references/photos/coil-pair-sketch.jpg) zeigt für fünf grosse Spulen die Wickelrichtungen **rechts, links, rechts, rechts, links**. Die Richtung wechselt also nur teilweise. Im Nachbau sind alle 24 Spiralen rechtsdrehend. Die Yvio erkennt die Figuren auch ohne Wechsel der Wickelrichtung.
 
-## Vom freigelegten Brett zum Nachbau
+## Drei Spulen pro Feld
 
-1. **Spulenpaare nachzeichnen.** Jeweils beide Leiterbahnen von der kleinen zur grossen Spule verfolgen. Im [Platinenlayout des Nachbaus](coils/README.md#so-ist-ein-paar-verschaltet) haben alle zwölf Paare dieselbe Anschlussbelegung und alle Spiralen dieselbe Wickelrichtung (`Right`).
-2. **Die Mitte ausrichten.** Die [Zeichnung mit den Positionen 1–20](coils/gameboard-coil-reference.pdf) teilt den Spulenkranz entlang der Brettfugen. Pro Viertel liegen drei Spulen weiter aussen und zwei weiter innen. Eine gleichmässige Verteilung auf einem einzigen Kreis würde diese Geometrie verfehlen.
-3. **Alle Positionen zugänglich machen.** Vier um jeweils 90° versetzte [Testplatinen](pcbs/prototype/README.md) bilden zusammen 20 Spulenpaare. Die grossen Kreise sind gut zugänglich. Die Beschriftungen auf den Testplatinen dokumentieren, welcher Ort welcher Nummer zugeordnet wurde. Der Aufbau diente gleichzeitig als Druckprobe für Farben, Schrift und Passung.
-4. **Die Karte bestücken.** Für Freibeuter sind acht Häfen und vier Waren dokumentiert. Die vier [endgültigen Layouts](pcbs/README.md) führen nur diese zwölf Paare bis zu ihren Positionen auf der Karte. So kommen oben links fünf, oben rechts zwei, unten links drei und unten rechts zwei Paare zusammen.
+| Ort | Was dort sitzt | Vermutete Funktion |
+| --- | --- | --- |
+| Im Boden der Konsole | Eine von 20 Leiterplattenspulen, mit der Elektronik verbunden | Ein Feld anregen und eine Antwort aufnehmen |
+| Im Brett unter der Konsole | Kleine Spirale, nominal 16 mm, sieben Windungen | Das Feld der darüberliegenden Konsolenspule aufnehmen |
+| Im Brett unter dem Hafen oder Warensymbol | Grosse Spirale, nominal 35 mm, vier Windungen | Das Feld am Spielstein bereitstellen |
+
+Die [beiden Brettspulen](coils/README.md#so-ist-ein-paar-verschaltet) bilden einen geschlossenen Stromkreis. Das Brett arbeitet passiv. Es braucht weder eine Stromversorgung noch Steckkontakte zur Konsole. Kein Leiterzug überquert eine Fuge.
+
+**So lässt sich die Erkennung erklären.** Die Konsole wählt eine ihrer Spulen aus. Ihr Wechselfeld induziert in der kleinen Brettspule eine Spannung. Durch den gemeinsamen Stromkreis entsteht auch an der grossen Spule am Steg ein Wechselfeld. Ändert der Transponder im Spielstein seine Last, kann die Konsole diese Änderung über das Spulenpaar erfassen. Die gewählte Spule liefert in diesem Modell den Ort, die Antwort des Steins seine Identität.
+
+Die genaue Schaltfolge, der Transpondertyp und das Datenformat sind unbekannt. Auch die Zuordnung der Spielerfarben und die interne Nummerierung der Firmware lassen sich aus dem Layout allein nicht bestimmen.
+
+## Elektronik der Konsole
+
+| Spulenseite | Bestückungsseite | Anzeige |
+| :---: | :---: | :---: |
+| [![Zwanzig Leiterplattenspulen im Gehäuseboden](../references/photos/console-coil-board.jpg)](../references/scans/console-pcb.pdf) | [![Elektronik der Spulenplatine mit zwei Flachbandleitungen](../references/photos/console-pcb-ribbon.jpg)](../references/photos/console-pcb-ribbon.jpg) | [![LED-Reihen und äussere Gruppen auf der Anzeigeplatine](../references/photos/console-led-matrix.jpg)](../components/panel/README.md) |
+
+Im Boden sitzen vier Gruppen mit je fünf Spulen. Auf der Rückseite sind zwei Flachbandleitungen an X1 und X2 angeschlossen. Beim Umdrehen der Platine kehrt sich die Blickrichtung um. Richte die [Schablone](../references/photos/console-coil-template.jpg) an den Aussparungen für die Füsse aus, um die Seiten zu vergleichen.
+
+| IC7 und Q1 zwischen den Steckern und der Spulenelektronik | IC5 und zwei benachbarte Schaltungsgruppen |
+| :---: | :---: |
+| [![IC7 mit Quarz Q1 und Steckern X1 und X2](../references/photos/console-pcb-controller.jpg)](../references/photos/console-pcb-controller.jpg) | [![IC5 neben D45 bis D50 und RET57 bis RET64](../references/photos/console-pcb-detail.jpg)](../references/photos/console-pcb-detail.jpg) |
+
+### IC7 und Q1
+
+Auf IC7 ist `MLX90121` zu lesen, auf dem benachbarten Quarz Q1 steht `13.56`. Das [Melexis-Datenblatt, S. 1 und 5](https://media.digikey.com/pdf/Data%20Sheets/Melexis%20PDFs/MLX90121.pdf) beschreibt einen RFID-Transceiver für 13,56 MHz. Das spricht für diese Frequenz. Eine Messung am Brett liegt nicht vor.
+
+### IC5 und die Spulenauswahl
+
+IC5 trägt die Aufschrift `LVC595A`. Der [74LVC595A](https://assets.nexperia.com/documents/data-sheet/74LVC595A.pdf) ist ein 8-Bit-Schieberegister mit Ausgangsspeicher. Daneben wiederholen sich die Gruppen D45–D47 mit RET57–RET60 sowie D48–D50 mit RET61–RET64. Eine serielle Ansteuerung der Spulen ist damit plausibel. Welcher Ausgang welche Gruppe schaltet, bleibt offen.
+
+### Anzeige
+
+Die [LEDs](../components/panel/README.md) beleuchten die Balken und Spielerfarben in der Mitte sowie die Symbole am Rand. Zur Orientierung dient das [Lautsprechergitter](../references/scans/console-speaker.jpg). Die Symbole auf der Folie haben eine andere Anordnung als die 20 Spulen im Boden.
+
+## Zuordnung der Häfen und Waren
+
+1. Die [Zeichnung](coils/gameboard-coil-reference.pdf) zeigt pro Viertel drei Spulen weiter aussen und zwei weiter innen. Übernimm diese Positionen einzeln, wenn du das Layout neu zeichnest.
+2. Vier gleiche [Testplatinen](pcbs/prototype/README.md), jeweils um 90° gedreht, machen alle 20 Positionen zugänglich. Die Zettel im Foto markieren die ermittelten Häfen und Waren.
+3. Auf dem fertigen Brett bleiben zwölf Paare übrig. UL enthält fünf, UR zwei, BL drei und BR zwei. Die [Tabelle](coils/README.md#spulenpaare-im-nachbau) verbindet jede Position mit den Bauteilnummern im Layout.
 
 ![Gegenüberstellung der Kartenzuordnung und des Testaufbaus mit beschrifteten Feldern](coils/board-prototype-comparison.jpg)
 
 ## Spielstein und Schiff
 
-Die [Profilzeichnung](mechanics/Yvio-Spielstein-Seitenprofil.pdf) zeigt einen 10,0 mm hohen Spielstein mit maximal 35,5 mm Durchmesser. Das entspricht ungefähr dem Nenndurchmesser der grossen Brettspule. Die Masse beschreiben das Gehäuse des Steins. Die Grösse einer innenliegenden Antenne lässt sich daraus nicht bestimmen.
+Der [Spielstein](mechanics/Yvio-Spielstein-Seitenprofil.pdf) ist 10 mm hoch und hat maximal 35,5 mm Durchmesser. Die grosse Brettspule misst nominal 35 mm. Der Gehäusedurchmesser sagt nichts über die Grösse der Antenne im Stein aus.
 
-[![Die vier gedruckten Schiffe mit farbigen Sockelrändern](../references/photos/fleet-front.jpg)](../components/ships/README.md)
+[<img src="../references/photos/karavelle-base-bottom.jpg" width="260" alt="Gelber Yvio-Spielstein in der Unterseite der Karavelle">](../components/ships/README.md#spielsteine-einsetzen)
 
-Die [Schiffsmodelle](../components/ships/README.md) unterscheiden sich an Segelmotiv, Rumpf und Sockelfarbe. Die Druckpakete liefern Geometrie und Farbe. Für die Erkennung benötigt jedes Schiff zusätzlich einen passenden Yvio-Spielstein im Sockel.
+Der [farbige Rand](../references/photos/fleet-front.jpg) am Schiff zeigt, welcher Stein in den Sockel gehört. Für die Erkennung braucht jedes [Schiff](../components/ships/README.md) einen eigenen Stein.
 
 ## Ergebnis im Spielbetrieb
 
-Der fertige Nachbau funktioniert wie das Original. Die Konsole erkennt die Schiffe auf dem Brett und das Spiel läuft auch mit den [selbst kopierten SD-Karten](../software/README.md) einwandfrei.
+Die Yvio erkennt die Schiffe auf dem fertigen Brett. Das Spiel läuft wie das Original, auch mit den [selbst kopierten SD-Karten](../software/README.md).
 
 ## Eigene Nachbauten prüfen
 
-**Cartagena als Referenz.** Die Mitte der grossen Spule liegt vom Kartenkreuz aus 63 mm links und 124 mm unten. Das ist die Position des Stegs. Der Schriftzug liegt weiter unten. Auf der Platine BL führt der Weg von der grossen Spule A2 zurück zu A1 unter der Konsole. Die zugehörigen Netze heissen `COIL_1_P` und `COIL_1_N`.
+Teste nur in einem Spielzug, in dem die Konsole die jeweilige Aktion erwartet. Ändere pro Versuch entweder den Spielstein oder das Feld. So kannst du feststellen, ob der Fehler mit der Figur wandert.
 
-Für einen Funktionstest zuerst in einer passenden Spielphase denselben bekannten Spielstein am Referenzfeld und am Nachbau vergleichen. Danach am selben Feld die Figur wechseln und anschliessend mit derselben Figur ein zweites Feld prüfen. So lassen sich Fehler, die einem bestimmten Stein folgen, von Fehlern an einem bestimmten Feld unterscheiden. Bei einer ausbleibenden Antwort auch die Orientierung der Konsole und den Abstand des Steins zur Oberfläche festhalten.
+| Beobachtung | Nächster Test |
+| --- | --- |
+| Ein Schiff reagiert auf mehreren Feldern nicht | Prüfe den Sitz des Steins im Sockel. Teste denselben Stein einzeln und einen zweiten Stein am selben Feld. |
+| Mehrere Steine reagieren nur an einem Hafen nicht | Zentriere den Stein auf dem Steg. Vergleiche die Position mit der [Karte](coils/field-map.svg) und prüfe das zugehörige Spulenpaar im Layout. |
+| Mehrere Felder eines Viertels fallen aus | Prüfe, ob das Viertel flach aufliegt und der Konsolenfuss in der Aussparung sitzt. |
+| Die Erkennung funktioniert nur bei leichtem Versatz | Wiederhole den Test mit demselben Stein. Notiere Abstand zur Brettoberfläche und Versatz vom Sollpunkt. |
 
-Für vergleichbare Ergebnisse pro Versuch Konsolenvariante, Spielversion, Platinenstand, Spielphase, Position, Figur, erwartete und tatsächliche Reaktion sowie die Anzahl erfolgreicher Wiederholungen festhalten.
+Für Cartagena liegt der Sollpunkt 63 mm links und 124 mm unter der Brettmitte. Die Netze auf BL heissen `COIL_1_P` und `COIL_1_N`. Halte für einen Vergleich Konsolenvariante, Spielversion, Layoutstand, Spielphase, Position, Figur und erfolgreiche Versuche pro Durchgang fest.

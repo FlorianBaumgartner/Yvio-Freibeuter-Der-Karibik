@@ -1,56 +1,59 @@
-# Yvio – Freibeuter der Karibik
+# Yvio – Freibeuter der Karibik nachbauen
 
-**Projekt abgeschlossen.** Der Nachbau funktioniert an der Yvio-Konsole wie das Original. Auch mit den selbst kopierten [SD-Karten](software/README.md) startet das Spiel und läuft einwandfrei.
+Für «Freibeuter der Karibik» kannst du das Spielbrett direkt als vier farbig bedruckte Platinen bestellen. Die Kupferbahnen bilden die Spulen für die acht Häfen und vier Warenfelder. Du steckst die vier Teile zusammen und setzt die Yvio in die Mitte. Löten ist nicht nötig.
 
-Das Spielbrett für die Yvio-Konsole besteht im Nachbau aus vier bedruckten Leiterplatten. Dieses Archiv zeigt den Weg von der Spulenanordnung in der Konsole über den Testaufbau bis zum zusammengesetzten Brett. Dazu kommen die Modelle der vier Schiffe, Druckvorlagen für das Spielmaterial und Untersuchungen zur SD-Karte.
+Du brauchst eine **Yvio-Konsole**, die **vier farbigen Yvio-Spielsteine** und eine **SD-Karte mit dem Spiel**. Die Spielsteine passen von unten in die Sockel der gedruckten Schiffe.
 
-| [Spulen der Konsole](board/coils/README.md) | [Testplatine](board/pcbs/prototype/README.md) | [Zusammengesetztes Brett](board/README.md) |
-| :---: | :---: | :---: |
-| ![Geöffnete Konsole mit ringförmig angeordneten Spulen](references/photos/console-coil-board.jpg) | ![Einzelne Testplatine mit Farbverlauf und Positionsmarken](references/photos/prototype-test-tile.jpg) | ![Nachbau mit der Yvio-Konsole in der Brettmitte](references/photos/board-assembled.jpg) |
+<a href="board/README.md"><img src="references/photos/board-assembled.jpg" width="35%" alt="Fertiges Spielbrett mit der Yvio in der Mitte"></a>
+<a href="components/ships/README.md"><img src="references/photos/fleet-front.jpg" width="62%" alt="Die vier gedruckten Schiffe mit farbigen Sockeln"></a>
 
-**[Wie die Yvio ein Schiff erkennt](board/hardware.md)** · [Spulenkarte und Koordinaten](board/coils/README.md) · [Original und Nachbau](board/artwork/README.md) · [Schiffsfotos und Druckdateien](components/ships/README.md)
+## Teile für ein Spiel
 
-**[Bestellanleitung mit Materialien, Stückzahlen und Upload-Dateien](bestellanleitung.md)** · **[Projektkosten mit Versand und Einfuhr](kosten.md)**
+Wenn dir nur das Brett fehlt, genügen die vier Gerber-ZIPs aus der ersten Zeile. Lade jedes ZIP als eigenen Auftrag hoch. Die [Bestellanleitung](bestellanleitung.md) enthält die Einstellungen für Material, Farbe und Zuschnitt.
 
-## Vom Schiff zur Konsole
+| Teil | Stückzahl | Dateien | Fertigung |
+| --- | --- | --- | --- |
+| Spielbrett, 56 × 56 cm | 1 je Viertel | [UL](board/pcbs/ul/Gerber_Color_Yvio_FDK_PCB_UL.zip) · [UR](board/pcbs/ur/Gerber_Color_Yvio_FDK_PCB_UR.zip) · [BL](board/pcbs/bl/Gerber_Color_Yvio_FDK_PCB_BL.zip) · [BR](board/pcbs/br/Gerber_Color_Yvio_FDK_PCB_BR.zip) | [JLCPCB, FR-4 mit Farbdruck](bestellanleitung.md#spielbrett) |
+| Schiffe | 1 je Farbe | [Grün](components/ships/print/brigantine-full-color.zip) · [Gelb](components/ships/print/karavelle-full-color.zip) · [Rot](components/ships/print/kogge-full-color.zip) · [Blau](components/ships/print/galeone-full-color.zip) | [JLC3DP, Vollfarbdruck](bestellanleitung.md#schiffe) |
+| Tableaus und Plättchen | 1 Bogen je Motiv | [Druck- und Schnittdateien](components/cardboard/mb-print/README.md) | [MB Print, 2 mm Karton](bestellanleitung.md#tableaus-und-plättchen) |
+| Auflage für die Konsole | 1 | [Blaue Folie mit Schnittkontur](components/panel/print/Bitmap_With_Cutline_CMYK.zip) | [LCSC, PET](bestellanleitung.md#bedienauflage) |
+| Etikett für die SD-Karte, optional | 1 | [Motiv und Schnitt](components/sd-label/README.md) | [Vograce oder Sticker it](bestellanleitung.md#sd-etikett) |
 
-| [Die vier gedruckten Schiffe](components/ships/README.md) | [Zwölf Spulenpaare im Spielbrett](board/coils/README.md) |
-| :---: | :---: |
-| [![Grüne Brigantine, gelbe Karavelle, rote Kogge und blaue Galeone](references/photos/fleet-front.jpg)](components/ships/README.md) | [![Spulenpositionen unter der Konsole und an den acht Häfen und vier Warenfeldern](board/coils/field-map.svg)](board/coils/README.md) |
+Bei einer Bestellung von fünf Brettern und acht Schiffen kosteten ein Brett und vier Schiffe anteilig **136,82 USD** inklusive Versand. Für die Einfuhr in die Schweiz kamen rund **25,69 CHF** dazu. Die [Kostenübersicht](kosten.md) enthält alle Bestellungen.
 
-Unter jedem der acht Häfen und vier Warenfelder liegt eine grosse Spule. Zwei Leiterbahnen verbinden sie mit einer kleinen Spule unter der Konsole. Die [Hardware-Dokumentation](board/hardware.md) verfolgt diesen Weg am Beispiel Cartagena und zeigt, was sich aus der Elektronik über die Erkennung ableiten lässt.
+## Zusammenbauen und testen
 
-## Einstieg
+1. [Leg die vier Platinen zusammen](board/README.md). Die Waren liegen links, die Kompassrose oben rechts. Die Nasen greifen wie Puzzleteile in die Aussparungen der Nachbarplatine.
+2. Setz die Konsole mit ihren vier Füssen in die Löcher am Strudel. Leg die [blaue Folie](components/panel/README.md) so ein, dass die breite Lasche bei **OK** unten sitzt.
+3. [Setz die Spielsteine ein](components/ships/README.md#spielsteine-einsetzen). Die Farbe am unteren Rand des Sockels gibt an, welcher Stein ins Schiff gehört. Verteile die [Tableaus und Plättchen](components/cardboard/README.md).
+4. Starte das Spiel mit der SD-Karte. Wenn du einen Hafen anläufst, stell den Sockel **mittig auf den Steg**. Die [Spulenkarte](board/coils/field-map.svg) zeigt die genaue Position für alle acht Häfen und vier Waren.
 
-| Vorhaben | Hier beginnen |
-| --- | --- |
-| Das 56 × 56 cm grosse Brett nachvollziehen | [Aufbau und Orientierung](board/README.md) · [Lage aller Spulenpaare](board/coils/field-map.svg) |
-| Eine der vier Platinen öffnen | [Altium, EasyEDA und Gerber-Daten](board/pcbs/README.md) |
-| Spielmaterial drucken | [Tableaus und Plättchen](components/cardboard/mb-print/README.md) · [Schiffe](components/ships/README.md) · [weitere Teile](components/README.md) |
-| Vorlagen mit den Entwürfen vergleichen | [Fotos, Scans und Bildquellen](references/README.md) |
-| Die Software untersuchen | [SD-Karten, Spielarchive und ELF-Notizen](software/README.md) |
+Der Nachbau läuft auf der Yvio wie das Original, auch mit selbst kopierten SD-Karten. Die [Anleitung für macOS](software/docs/create-freibeuter-sd.md) beschreibt, wie du eine Karte aus den Spieldateien erstellst. **Das Skript löscht nach Bestätigung die gesamte gewählte Karte.**
 
-**Achtung beim Schreiben einer SD-Karte.** Das [macOS-Skript](software/docs/create-freibeuter-sd.md) löscht nach Bestätigung das gesamte ausgewählte Medium. Nur eine leere oder gesicherte Karte verwenden.
+## Technik und Quelldateien
 
-## Dateien lokal öffnen
+Unter jedem Steg liegt eine 35-mm-Spule. Zwei Leiterbahnen verbinden sie mit einer kleineren Spule direkt unter der Konsole. Auf den [Fotos eines geöffneten Yvio-Kartonbretts](board/hardware.md#spulen-im-kartonbrett) kannst du die Leiterbahnen zwischen den Spulen verfolgen.
 
-Für die meisten Texte genügt GitHub. Die Arbeitsdateien belegen zusammen rund 4,2 GiB. Grosse Dateien liegen in Git LFS. Die folgenden Befehle laden beim Klonen zunächst nur die LFS-Dateien für das Spielmaterial. Dafür muss Git LFS installiert sein.
+- [Felder testen und Fehler eingrenzen](board/hardware.md#eigene-nachbauten-prüfen)
+- [Spulenpositionen und Anschlussbelegung](board/coils/README.md) sowie [Testplatine für alle 20 Positionen](board/pcbs/prototype/README.md)
+- [Altium- und EasyEDA-Projekte](board/pcbs/README.md), [Kartengrafik](board/artwork/README.md) und [Fotos und Scans](references/README.md)
+- [Druckvorlagen für das Spielmaterial](components/README.md) und [Aufbau der SD-Karte](software/README.md)
+
+## Dateien herunterladen
+
+Einzelne ZIPs und PDFs kannst du auf GitHub über **Download raw file** laden. Für eine lokale Kopie mit den Druckdaten reicht folgender Download mit Git LFS.
 
 ```sh
 git lfs install
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/FlorianBaumgartner/Yvio-Freibeuter-Der-Karibik.git
 cd Yvio-Freibeuter-Der-Karibik
-git lfs pull --include="components/**"
+git lfs pull --include="components/panel/print/Bitmap_With_Cutline_CMYK.zip"
 ```
 
-Mit `git lfs pull` lassen sich später alle übrigen LFS-Dateien des aktuellen Stands laden. Beginnt eine Bilddatei mit `version https://git-lfs.github.com/spec/v1`, liegt lokal erst der Git-Verweis vor.
-
-## Mitarbeit
-
-Zu einer Messung gehören Gerät, Spielversion, Methode und Ergebnis. Bei geänderten Druckdaten die Quelle und den zugehörigen Export gemeinsam aktualisieren. Ordner und neue eigenständige Dateien verwenden Kleinbuchstaben und Bindestriche. Dateinamen innerhalb verknüpfter CAD-, Grafik- und 3D-Projekte bleiben möglichst erhalten.
+Der Klon enthält bereits die Gerber-ZIPs, Schiffsmodelle und Druck-PDFs. Der letzte Befehl lädt die Folie nach. Für alle Arbeitsdateien (rund 4,2 GiB) verwende `git lfs pull`. Steht am Dateianfang `version https://git-lfs.github.com/spec/v1`, fehlt noch die eigentliche Datei.
 
 ## Lizenz
 
-Die eigenen Beiträge zu diesem Projekt stehen unter der [MIT-Lizenz](LICENSE). Dazu gehören die Skripte, die Dokumentation und die selbst erstellten Teile der Zeichnungen, Platinenlayouts und 3D-Modelle. Bei Weitergabe von Kopien oder wesentlichen Teilen müssen der Urheberrechtshinweis und der Lizenztext erhalten bleiben.
+Die [MIT-Lizenz](LICENSE) gilt für die eigenen Skripte, Texte und selbst erstellten Teile der Zeichnungen, Platinenlayouts und 3D-Modelle. Gib den Urheberrechtshinweis und den Lizenztext bei der Weitergabe von Kopien oder wesentlichen Teilen mit.
 
-Ausgenommen sind die [archivierte Spielsoftware](software/archives/), originale Spielinhalte, [Bilder Dritter](references/images/README.md), fremde Vorlagen und Marken. Für diese Inhalte gelten die Rechte der jeweiligen Inhaber, auch wenn sie in bearbeiteten Dateien enthalten sind.
+Die [Spielsoftware](software/archives/), originale Spielinhalte, [Bilder Dritter](references/images/README.md), fremde Vorlagen und Marken sind davon ausgenommen. Das gilt auch für Bestandteile bearbeiteter Dateien.

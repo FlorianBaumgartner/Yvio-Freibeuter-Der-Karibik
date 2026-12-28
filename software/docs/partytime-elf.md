@@ -1,6 +1,10 @@
-# Yvio Partytime – ELF-Dateien und Spielressourcen
+# Partytime als Vergleich für die Yvio-SD-Karte
 
-Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-card.zip](../archives/partytime-card.zip). Die beiden Dateien namens `app.elf` lassen sich anhand ihres Pfads und ihrer Prüfsumme unterscheiden. Die Zeichenketten sind Auszüge aus den Binärdateien. Ihre Funktion im laufenden Spiel ist damit allein nicht belegt.
+Im Verzeichnis `YVIO Partytime/` von [partytime-card.zip](../archives/partytime-card.zip) liegen zwei unterschiedliche Dateien mit dem Namen `app.elf`. Die Datei im Hauptverzeichnis hat 67 024 Byte, die in `party/` hat 100 248 Byte. Beide haben den Einstiegspunkt `0x3000`. Vergleiche deshalb den vollständigen Pfad, die Grösse und die SHA-256-Prüfsumme, wenn du eine Datei zuordnen willst.
+
+Die Tabellen geben Adressen, Dateioffsets und Grössen hexadezimal an. Die aufklappbaren Listen enthalten Zeichenketten aus den jeweiligen Dateien. Ob und wann das Spiel sie verwendet, geht daraus allein nicht hervor.
+
+Für die [Freibeuter-Karte](create-freibeuter-sd.md) brauchst du keine Partytime-Dateien.
 
 ## `osup/OS.elf`
 
@@ -9,18 +13,19 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - Einstiegspunkt 0x56000
 - Flags 0x202, GNU EABI, software FP, `<unknown>`
 
-**ELF-Sektionen**
+| Sektion | Adresse | Offset | Grösse in Byte |
+| --- | ---: | ---: | ---: |
+| `.syscalls` | `0x00001000` | `0x1000` | `0x2e0` |
+| `.os_info` | `0x00001fe0` | `0x1fe0` | `0x20` |
+| `.text` | `0x00056000` | `0x6000` | `0x171fc` |
+| `.data` | `0x40004000` | `0x24000` | `0x10c` |
+| `.noreset_data` | `0x4000410c` | `0x2410c` | `0x48` |
+| `.bss` | `0x40004154` | `0x24154` | `0x2f78` |
+| `.comment` | `0x00000000` | `0x24154` | `0xc84` |
+| `.shstrtab` | `0x00000000` | `0x24dd8` | `0x46` |
 
-- .syscalls: addr=0x00001000, off=0x1000, size=0x2e0
-- .os_info: addr=0x00001fe0, off=0x1fe0, size=0x20
-- .text: addr=0x00056000, off=0x6000, size=0x171fc
-- .data: addr=0x40004000, off=0x24000, size=0x10c
-- .noreset_data: addr=0x4000410c, off=0x2410c, size=0x48
-- .bss: addr=0x40004154, off=0x24154, size=0x2f78
-- .comment: addr=0x00000000, off=0x24154, size=0xc84
-- .shstrtab: addr=0x00000000, off=0x24dd8, size=0x46
-
-**Zeichenketten (Auswahl)**
+<details>
+<summary>Zeichenketten anzeigen</summary>
 
 - `kuma`
 - `FAT32   `
@@ -56,6 +61,8 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - `Bad Layout`
 - `app.elf`
 
+</details>
+
 ## `osup/osup_v2.elf`
 
 - Grösse `33572` Byte
@@ -63,15 +70,16 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - Einstiegspunkt 0x3000
 - Flags 0x202, GNU EABI, software FP, `<unknown>`
 
-**ELF-Sektionen**
+| Sektion | Adresse | Offset | Grösse in Byte |
+| --- | ---: | ---: | ---: |
+| `.text` | `0x00003000` | `0x3000` | `0x331c` |
+| `.data` | `0x40000000` | `0x8000` | `0x28` |
+| `.bss` | `0x40000028` | `0x8028` | `0x330` |
+| `.comment` | `0x00000000` | `0x8028` | `0x1e6` |
+| `.shstrtab` | `0x00000000` | `0x820e` | `0x25` |
 
-- .text: addr=0x00003000, off=0x3000, size=0x331c
-- .data: addr=0x40000000, off=0x8000, size=0x28
-- .bss: addr=0x40000028, off=0x8028, size=0x330
-- .comment: addr=0x00000000, off=0x8028, size=0x1e6
-- .shstrtab: addr=0x00000000, off=0x820e, size=0x25
-
-**Zeichenketten (Auswahl)**
+<details>
+<summary>Zeichenketten anzeigen</summary>
 
 - `kuma`
 - `os-s.elf`
@@ -84,6 +92,8 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - `Corrupt Binary`
 - `Bad Layout`
 
+</details>
+
 ## `party/app.elf`
 
 - Grösse `100248` Byte
@@ -91,15 +101,16 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - Einstiegspunkt 0x3000
 - Flags 0x202, GNU EABI, software FP, `<unknown>`
 
-**ELF-Sektionen**
+| Sektion | Adresse | Offset | Grösse in Byte |
+| --- | ---: | ---: | ---: |
+| `.text` | `0x00003000` | `0x3000` | `0x13940` |
+| `.data` | `0x40000000` | `0x18000` | `0x13c` |
+| `.bss` | `0x4000013c` | `0x1813c` | `0x2000` |
+| `.comment` | `0x00000000` | `0x1813c` | `0x546` |
+| `.shstrtab` | `0x00000000` | `0x18682` | `0x25` |
 
-- .text: addr=0x00003000, off=0x3000, size=0x13940
-- .data: addr=0x40000000, off=0x18000, size=0x13c
-- .bss: addr=0x4000013c, off=0x1813c, size=0x2000
-- .comment: addr=0x00000000, off=0x1813c, size=0x546
-- .shstrtab: addr=0x00000000, off=0x18682, size=0x25
-
-**Zeichenketten (Auswahl)**
+<details>
+<summary>Zeichenketten anzeigen</summary>
 
 - `kuma`
 - `#menu_bg_snd`
@@ -182,6 +193,8 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - `quiz_pts_u_`
 - `#quiz_loser_got_points`
 
+</details>
+
 ## `app.elf`
 
 - Grösse `67024` Byte
@@ -189,15 +202,16 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - Einstiegspunkt 0x3000
 - Flags 0x202, GNU EABI, software FP, `<unknown>`
 
-**ELF-Sektionen**
+| Sektion | Adresse | Offset | Grösse in Byte |
+| --- | ---: | ---: | ---: |
+| `.text` | `0x00003000` | `0x3000` | `0xb764` |
+| `.data` | `0x40000000` | `0x10000` | `0x94` |
+| `.bss` | `0x40000094` | `0x10094` | `0x1dd8` |
+| `.comment` | `0x00000000` | `0x10094` | `0x426` |
+| `.shstrtab` | `0x00000000` | `0x104ba` | `0x25` |
 
-- .text: addr=0x00003000, off=0x3000, size=0xb764
-- .data: addr=0x40000000, off=0x10000, size=0x94
-- .bss: addr=0x40000094, off=0x10094, size=0x1dd8
-- .comment: addr=0x00000000, off=0x10094, size=0x426
-- .shstrtab: addr=0x00000000, off=0x104ba, size=0x25
-
-**Zeichenketten (Auswahl)**
+<details>
+<summary>Zeichenketten anzeigen</summary>
 
 - `kuma`
 - `system/key_down.wav`
@@ -216,12 +230,14 @@ Alle Pfade beziehen sich auf das Verzeichnis `YVIO Partytime/` in [partytime-car
 - `pluS_v35`
 - `kuma`
 
+</details>
+
 ## `party/info.txt`
 
 - Grösse `27` Byte
 - SHA-256 `95ec86593885fc08b46b1aaedd60e160a5f3594a59a154538f6465ad38642cba`
 
-**Dateianfang**
+Die Datei enthält den Spielnamen.
 
 ```text
 description=yvio Partytime
@@ -232,7 +248,7 @@ description=yvio Partytime
 - Grösse `21194` Byte
 - SHA-256 `9fcd2f77cd3bbf7663956000b6407b246360200eafb16c7a4adc85b4e9ae89b3`
 
-**Dateianfang**
+Der folgende Auszug zeigt die Zuordnung von Ereignissen zu Audiodateien. Links vom Gleichheitszeichen steht der Schlüssel, rechts stehen Verweise oder Dateipfade.
 
 ```text
 torte_pl_down_1=#quiz_pl_short_down_1
@@ -298,6 +314,8 @@ torte_th_num_4=??torte/t800x4.wav
 ```
 
 ## `party/QUIZ_USE.TXT`
+
+Trotz der Endung `.TXT` enthält diese Datei 32 Binärbytes. Die letzte Zeile gruppiert jeweils zwei Bytes als Little-Endian-Wert. Die Bedeutung dieser Werte ist offen.
 
 - Grösse `32` Byte
 - SHA-256 `d1bfa97fa0e87cb14c7953877d484f11084bac250a31ba1af044ac648575b6e5`

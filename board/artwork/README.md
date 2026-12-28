@@ -1,15 +1,15 @@
-# Kartengrafik
+# Kartengrafik bearbeiten
+
+Öffne die [Photoshop-Datei](Yvio_FDK_Gameboard.psd) für Retuschen (rund 1,8 GB). Für eine schnelle Ansicht reicht die [PNG](Yvio_FDK_Gameboard.png) mit 2646 × 2646 Pixeln. Für die Fertigung liegen die vier Motive bereits in den [Gerber-ZIPs](../pcbs/README.md).
 
 | Originalbrett | Restaurierte Kartengrafik |
 | :---: | :---: |
 | ![Foto mit Falzlinien und vier Öffnungen um die Brettmitte](../../references/photos/board-original.jpg) | ![Digitale Ansicht mit durchgehender Meeresfläche und überarbeiteten Küsten](board-restoration-preview.jpg) |
 
-Am Strudel in der Mitte sieht man den Unterschied besonders gut. Auf dem Originalfoto kreuzen sich dort die Falze. In der digitalen Fassung läuft das Motiv durch. Die Öffnungen und die Übergänge der vier Teile lassen sich am [zusammengesetzten Brett](../README.md) prüfen.
+## Ausrichtung kontrollieren
 
-## Arbeitsdateien
+1. Leg die Mitte des Strudels auf den Schnittpunkt der Falze im Originalfoto. In der bearbeiteten Karte läuft das Wasser über die Falze hinweg. Die Löcher für die Konsole gehören zur Platinenkontur.
+2. Vergleiche die Stege und Warensymbole mit den [äusseren Spulenkonturen](Gameboard_Coils_Outside.dxf). Die [Koordinaten](../coils/README.md) beziehen sich auf die Brettmitte.
+3. Prüfe die Übergänge an den Fugen am [zusammengesetzten Brett](../README.md). PSD und PNG können unterschiedliche Bearbeitungsstände zeigen.
 
-Die [PNG-Ansicht](Yvio_FDK_Gameboard.png) hat 2646 × 2646 Pixel. Für die Bearbeitung liegt die [Photoshop-Datei](Yvio_FDK_Gameboard.psd) separat vor (rund 1,8 GB). Die Stände können voneinander abweichen.
-
-- Der Ordner [Restaurierungen](restorations/) enthält drei KI-Bearbeitungen, darunter Varianten der Augen und Augenklappen.
-- Die JPGs mit `ImageGen_Patches` im Namen enthalten Bildausschnitte für die Retusche. Zur Kontrolle von Details gibt es [Fotos und Scans](../../references/README.md).
-- [Gameboard_Coils_Outside.dxf](Gameboard_Coils_Outside.dxf) enthält die äusseren Spulenkonturen. Die [Spulenanalyse](../coils/README.md) liefert den Kontext.
+In [restorations/](restorations/) liegen drei KI-bearbeitete Varianten, unter anderem mit geänderten Augen und Augenklappen. Die JPGs mit `ImageGen_Patches` enthalten einzelne Retuschen. Zieh für Details die [Fotos und Scans](../../references/README.md) heran.

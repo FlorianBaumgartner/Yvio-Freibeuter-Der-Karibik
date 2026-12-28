@@ -1,10 +1,14 @@
-# Bildquellen
+# Herkunft der Bildvorlagen
 
-Das [Quellenverzeichnis](download-manifest.tsv) enthält 27 Bilder mit Anbieter, ID, Bildbeschreibung, Abmessungen, lokalem Pfad und Quell-URL. Die Pfade in `filename` gelten ab diesem Ordner. Ein Bindestrich steht für eine fehlende Angabe.
+Suche im [Quellenverzeichnis](download-manifest.tsv) nach der Bild-ID oder dem Dateinamen. Die Spalte `filename` enthält den Pfad relativ zu diesem Ordner. `url` verweist auf die Quelle. Die übrigen Spalten nennen Anbieter, ID, Beschreibung, Breite und Höhe. Ein Bindestrich kennzeichnet eine fehlende Angabe.
 
-- [BoardGameGeek](bgg/) enthält 24 Bilder. Die Nummer im Dateinamen entspricht der Bild-ID, etwa [821389 – Spielbrett](https://boardgamegeek.com/image/821389/yvio-freibeuter-der-karibik). [Weitere Fassungen](bgg-variants/) sind über die gleiche ID zugeordnet.
-- [Weitere Anbieter](other/) umfasst White Castle, angespielt.de und Ricardo.
-- [eBay-Angebot 327302169028](ebay-327302169028/) umfasst 16 Aufnahmen ausserhalb des Quellenverzeichnisses.
-- Bei den [übrigen Downloads](unattributed/) fehlt eine gesicherte Zuordnung. Die Nummern der WebP-Dateien entsprechen der ursprünglichen Download-Reihenfolge laut Dateinamen.
+Das Foto des Spielbretts mit der ID `821389` liegt unter [bgg/821389.jpg](bgg/821389.jpg). Über dieselbe Nummer findest du den [Eintrag bei BoardGameGeek](https://boardgamegeek.com/image/821389/yvio-freibeuter-der-karibik) und kannst nach [weiteren Fassungen](bgg-variants/) suchen.
 
-Die Bilder dienen als Vergleichsmaterial. Die Rechte liegen bei den jeweiligen Rechteinhabern.
+| Ordner | Inhalt | Im Quellenverzeichnis |
+| --- | --- | --- |
+| [bgg/](bgg/) | 24 Bilder von BoardGameGeek | Ja |
+| [other/](other/) | White Castle, angespielt.de und Ricardo | Ja |
+| [ebay-327302169028/](ebay-327302169028/) | 16 Fotos aus einem Angebot | Nein |
+| [unattributed/](unattributed/) | Downloads ohne gesicherte Herkunft | Nein |
+
+Die Nummern der WebP-Dateien unter `unattributed/` geben die Reihenfolge der Downloads an. Für die 27 erfassten Bilder und die übrigen Vorlagen gelten die Rechte der jeweiligen Inhaber. Sie sind von der [MIT-Lizenz des Projekts](../../README.md#lizenz) ausgenommen.

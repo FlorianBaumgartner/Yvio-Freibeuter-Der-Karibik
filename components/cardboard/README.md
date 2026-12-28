@@ -1,14 +1,16 @@
 # Tableaus und Plättchen
 
-[Gesamtübersicht als PDF](Yvio_Cardboard_Overview.pdf) · [Bearbeitbare Übersicht](Yvio_Cardboard_Overview.drawio) · [Druckbögen](mb-print/README.md)
+Bestell je einen [Druckbogen für Tableaus und Plättchen](mb-print/README.md). Der erste ergibt vier Tableaus in Blau, Gelb, Grün und Rot. Auf dem zweiten liegen alle 263 Plättchen und Münzen.
+
+## Plättchen zuordnen
 
 ![Digitale Beispielbelegung des blauen Tableaus mit Matrosen, Segeln, Kisten, Kanonen und Residenzen](tableau-example.jpg)
 
-Die Beispielgrafik zeigt, wo die Plättchen auf einem Tableau liegen. Die Matrosen stehen links an der Reling, die Kisten auf dem Deck und die Kanonen in den runden Feldern im Rumpf. Die Segel liegen am Hauptmast und die Residenzen auf dem Hügel rechts.
+Die Abbildung zeigt die Plätze auf dem blauen Tableau. Leg die ovalen Matrosen links an die Reling, die Segel auf den Hauptmast und die Kisten aufs Deck. Die runden Felder im Rumpf sind für die Kanonen, die quadratischen Felder auf der Insel für die Residenzen. Die Abbildung zeigt die Passform der Teile und gibt keine Startaufstellung vor.
 
-## Einzelmotive
+## Einzelne Teile ersetzen
 
-Die [Spielertableaus](player-board/) liegen in Blau, Gelb, Grün und Rot vor. Die Einzelmotive sind nach Typ gruppiert.
+Such das fehlende Teil in der [Gesamtübersicht](Yvio_Cardboard_Overview.pdf). Öffne für Änderungen die [draw.io-Datei](Yvio_Cardboard_Overview.drawio), das passende [Tableau](player-board/) oder eines der Einzelmotive.
 
 | Motiv | Varianten |
 | --- | --- |
@@ -19,4 +21,4 @@ Die [Spielertableaus](player-board/) liegen in Blau, Gelb, Grün und Rot vor. Di
 | [Matrosen](sailors/) | 1 und 2 |
 | [Segel](sails/) | 1 und 2 |
 
-Die PSD-Dateien enthalten die bearbeitbaren Entwürfe. Die Motivordner enthalten auch KI-generierte Varianten. Für einen Vergleich mit gedrucktem Spielmaterial siehe die [Bildquellen](../../references/images/README.md).
+Die PSDs enthalten die bearbeitbaren Entwürfe. In den Ordnern liegen auch KI-generierte Varianten. Vergleiche das gewählte Motiv mit den [Fotos des Spielmaterials](../../references/images/README.md). Übernimm die Grösse aus der Schnittdatei des Bogens.

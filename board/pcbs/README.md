@@ -1,8 +1,6 @@
-# Platinen und Fertigungsdaten
+# Platinen bestellen oder bearbeiten
 
-[JLCPCB · Material, Masse und Farbdruck](../../bestellanleitung.md#spielbrett)
-
-Jeder Quadrant enthält ein eigenes Altium-Projekt, ein EasyEDA-Projekt, eine PNG-Druckgrafik und ein ZIP mit Gerber-, Bohr- und Farbdruckdaten. Die PNGs haben je nach Quadrant 6734 × 6614 oder 6614 × 6734 Pixel. Beim Zusammensetzen die Platinenkontur und Ausrichtung prüfen. Ein quadratischer Zuschnitt kann die Übergänge verändern.
+Für ein Brett brauchst du alle vier ZIPs der letzten Spalte. Lade jedes Paket unverändert mit den [Einstellungen für JLCPCB](../../bestellanleitung.md#spielbrett) hoch. Altium und EasyEDA brauchst du nur für Änderungen.
 
 | Position | Altium | EasyEDA | Fertigungsarchiv |
 | --- | --- | --- | --- |
@@ -11,13 +9,25 @@ Jeder Quadrant enthält ein eigenes Altium-Projekt, ein EasyEDA-Projekt, eine PN
 | BL | [PrjPcb](bl/Yvio_FDK_PCB_BL.PrjPcb) | [epro2](bl/Yvio_FDK_PCB_BL.epro2) | [Gerber und Farbdruck](bl/Gerber_Color_Yvio_FDK_PCB_BL.zip) |
 | BR | [PrjPcb](br/Yvio_FDK_PCB_BR.PrjPcb) | [epro2](br/Yvio_FDK_PCB_BR.epro2) | [Gerber und Farbdruck](br/Gerber_Color_Yvio_FDK_PCB_BR.zip) |
 
-## Projekt öffnen
+## Dateien im ZIP prüfen
 
-Die `.PrjPcb` lädt Schaltplan, Layout und die lokalen Bibliotheken. Die Datei mit `_ASCII.PcbDoc` ist eine alternative Darstellung des Layouts. Den [Prototyp](prototype/README.md) separat öffnen. Seine mechanische Vorlage gehört zu einem eigenen Arbeitsstand.
+Entpacke jedes ZIP in einen eigenen Ordner. Die Dateinamen wiederholen sich bei allen vier Platinen.
 
-## Vor der Fertigung
+| Datei | Kontrolle |
+| --- | --- |
+| `Gerber_BoardOutlineLayer.GKO` | Aussenkontur mit Nasen, Aussparungen und Loch für den Konsolenfuss |
+| `Gerber_TopLayer.GTL` und `Gerber_BottomLayer.GBL` | Spiralen und Verbindungen oben, kurze Brücken unten |
+| `Drill_PTH_Through_Via.DRL` | Vier Vias je Spulenpaar |
+| `FlyingProbeTesting.json` | [Positionen und Pins der Spulen](../coils/README.md#gerber-und-altium-abgleichen) |
+| `Gerber_TopSolderMaskLayer.GTS` | Öffnungen für die [Goldflächen](../enig-v6/README.md) |
+| `Fabrication_ColorfulTopSilkscreen.FCTS` | Farbdruck der Karte |
 
-1. Die [Position auf der Gesamtkarte](../README.md) mit der Druckgrafik und dem Leiterplattenumriss vergleichen.
-2. Nach Änderungen die Entwurfsregeln prüfen und die Ausgaben neu erzeugen. Altium, EasyEDA und ZIP werden separat gepflegt.
-3. Jedes ZIP in einem eigenen Verzeichnis entpacken. Die internen Dateinamen wiederholen sich. Die beiliegende `How-to-order-PCB.txt` und die Farbvorschau des Fertigers prüfen.
-4. Für [ENIG V6](../enig-v6/README.md) die Öffnungen in der Lötstoppmaske und die Aussparungen im Farbdruck kontrollieren.
+Ein Gerber-Viewer kann die Leiterbahnen korrekt darstellen und trotzdem die Karte ausblenden. Prüfe den Farbdruck in der Vorschau des Fertigers. `How-to-order-PCB.txt` verlinkt dessen Bestellseite.
+
+## Layout ändern
+
+1. Öffne die `.PrjPcb` des gewünschten Viertels in Altium. Sie lädt Schaltplan, Layout und lokale Bibliotheken. Die `_ASCII.PcbDoc` enthält das Layout in Textform. Für EasyEDA verwende die `.epro2`.
+2. Vergleiche die PNG-Druckgrafik mit dem Umriss und den [angrenzenden Vierteln](../README.md). Die PNGs messen je nach Ausrichtung 6734 × 6614 oder 6614 × 6734 Pixel. Behalte den rechteckigen Ausschnitt einschliesslich der Nasen bei.
+3. Übertrage Änderungen zwischen Altium und EasyEDA von Hand. Prüfe die Designregeln, erzeuge das ZIP neu und kontrolliere die Dateien oben. Ein gespeichertes Projekt aktualisiert den vorhandenen Export nicht automatisch.
+
+Die [Testplatine](prototype/README.md) hat eine eigene Kontur und fünf Spulenpaare. Für das Spiel brauchst du nur die vier Viertel aus der Tabelle.
