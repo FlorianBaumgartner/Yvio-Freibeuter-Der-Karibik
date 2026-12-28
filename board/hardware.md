@@ -44,7 +44,7 @@ Die Spulen sitzen in vier Gruppen zu je fünf Positionen. Auf der Rückseite wie
 
 Das untersuchte Kartonbrett stammt aus einem anderen Yvio-Spiel. Oben links im Scan liegen die kleinen Spulen dicht um die Aussparung für den Konsolenfuss. Weiter unten ist am Rand der abgelösten Grafik eine grosse Feldspule zu erkennen. Die grünen Streifen machen die Wege der Leiterbahnpaare sichtbar.
 
-**Wickelrichtung.** In der [Handskizze](../references/photos/coil-pair-sketch.jpg) wechseln sich rechts- und linksdrehende Spiralen stellenweise ab. Die fünf grossen Spulen sind der Reihe nach mit **R, L, R, R, L** markiert. Die beiden aufeinanderfolgenden R zeigen, dass das Muster Ausnahmen hat. Für die Erkennung scheint die Wickelrichtung im untersuchten Aufbau keine entscheidende Rolle zu spielen. Ein direkter Vergleich mit umgekehrter Wicklung am selben Feld steht noch aus.
+**Wickelrichtung.** In der [Handskizze](../references/photos/coil-pair-sketch.jpg) wechseln sich rechts- und linksdrehende Spiralen stellenweise ab. Die fünf grossen Spulen sind der Reihe nach mit **R, L, R, R, L** markiert. Die beiden aufeinanderfolgenden R zeigen, dass das Muster Ausnahmen hat. Im Nachbau sind alle Spiralen rechtsdrehend. Die Erkennung funktioniert damit wie beim Original. Eine alternierende Wickelrichtung ist für diesen Aufbau also nicht erforderlich.
 
 ## Vom freigelegten Brett zum Nachbau
 
@@ -61,14 +61,16 @@ Die [Profilzeichnung](mechanics/Yvio-Spielstein-Seitenprofil.pdf) zeigt einen 10
 
 [![Die vier gedruckten Schiffe mit farbigen Sockelrändern](../references/photos/fleet-front.jpg)](../components/ships/README.md)
 
-Die [Schiffsmodelle](../components/ships/README.md) unterscheiden sich an Segelmotiv, Rumpf und Sockelfarbe. Die Druckpakete liefern Geometrie und Farbe. Für die Erkennung ist zusätzlich zu klären, welcher Spielstein oder Transponder im jeweiligen Sockel sitzt und wie gross sein Abstand zum Brett ist.
+Die [Schiffsmodelle](../components/ships/README.md) unterscheiden sich an Segelmotiv, Rumpf und Sockelfarbe. Die Druckpakete liefern Geometrie und Farbe. Für die Erkennung benötigt jedes Schiff zusätzlich einen passenden Yvio-Spielstein im Sockel.
 
-## Was sich bereits prüfen lässt
+## Ergebnis im Spielbetrieb
+
+Der fertige Nachbau funktioniert wie das Original. Die Konsole erkennt die Schiffe auf dem Brett und das Spiel läuft auch mit den [selbst kopierten SD-Karten](../software/README.md) einwandfrei.
+
+## Eigene Nachbauten prüfen
 
 **Cartagena als Referenz.** Die Mitte der grossen Spule liegt vom Kartenkreuz aus 63 mm links und 124 mm unten. Das ist die Position des Stegs. Der Schriftzug liegt weiter unten. Auf der Platine BL führt der Weg von der grossen Spule A2 zurück zu A1 unter der Konsole. Die zugehörigen Netze heissen `COIL_1_P` und `COIL_1_N`.
 
 Für einen Funktionstest zuerst in einer passenden Spielphase denselben bekannten Spielstein am Referenzfeld und am Nachbau vergleichen. Danach am selben Feld die Figur wechseln und anschliessend mit derselben Figur ein zweites Feld prüfen. So lassen sich Fehler, die einem bestimmten Stein folgen, von Fehlern an einem bestimmten Feld unterscheiden. Bei einer ausbleibenden Antwort auch die Orientierung der Konsole und den Abstand des Steins zur Oberfläche festhalten.
 
-Pro Versuch gehören Konsolenvariante, Spielversion, Platinenstand, Spielphase, Position, Figur, erwartete und tatsächliche Reaktion sowie die Anzahl erfolgreicher Wiederholungen ins Protokoll. Die Fotos belegen die mechanische Montage. Eine vollständige Messreihe über alle zwölf Felder und vier Schiffe fehlt noch.
-
-**Voraussetzung für den Spieltest** ist eine startfähige Spielkarte. Die [manuell vorbereitete FAT16-Karte](../software/README.md) wurde von der Konsole nicht erkannt. Dieser Versuch liefert daher keine Aussage über die Funktion der Spulen.
+Für vergleichbare Ergebnisse pro Versuch Konsolenvariante, Spielversion, Platinenstand, Spielphase, Position, Figur, erwartete und tatsächliche Reaktion sowie die Anzahl erfolgreicher Wiederholungen festhalten.

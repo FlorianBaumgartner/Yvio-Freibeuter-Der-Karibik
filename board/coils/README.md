@@ -47,7 +47,7 @@ Auf BL gehört A1 zur kleinen und A2 zur grossen Spule von Cartagena. A1 Pin 1 u
 
 [![Freigelegte kleine Spiralen und Leiterbahnpaare im Kartonbrett](coil-analysis.jpg)](../hardware.md#spulen-im-kartonbrett)
 
-Zum Vergleichen die Spiralen von derselben Brettseite aus jeweils von aussen nach innen verfolgen. Bei den fünf grossen Spulen in der [Handskizze](../../references/photos/coil-pair-sketch.jpg) wechselt die Richtung nur teilweise (R, L, R, R, L). Eine feste Abfolge scheint für die Erkennung entbehrlich zu sein. Im Nachbau tragen alle 24 Spiralen den Bibliothekszusatz `Right`. Der [Scan des Kartonbretts und die Beobachtungen zur Wickelrichtung](../hardware.md#spulen-im-kartonbrett) zeigen die Grundlage für diese Einschätzung.
+Zum Vergleichen die Spiralen von derselben Brettseite aus jeweils von aussen nach innen verfolgen. Bei den fünf grossen Spulen in der [Handskizze](../../references/photos/coil-pair-sketch.jpg) zum [Kartonbrett](../hardware.md#spulen-im-kartonbrett) wechselt die Richtung nur teilweise (R, L, R, R, L). Im Nachbau tragen alle 24 Spiralen den Bibliothekszusatz `Right`. Die [Erkennung im Spielbetrieb](../hardware.md#ergebnis-im-spielbetrieb) funktioniert auch ohne den Wechsel der Wickelrichtung.
 
 ### Masse und Leiterbahnen
 
@@ -68,7 +68,7 @@ Die Spiralen und die langen Verbindungsleitungen liegen oben. Der innere Anschlu
 3. In der jeweiligen `_ASCII.PcbDoc` unter `RECORD=Component` die Felder `SOURCEDESIGNATOR` und `PATTERN` vergleichen. Vor der Umrechnung der Altium-Koordinaten `ORIGINX` bzw. `ORIGINY` aus `RECORD=Board` abziehen.
 4. Die Via-Bohrungen in `Drill_PTH_Through_Via.DRL` zählen. UL hat 20, UR 8, BL 12 und BR 8. Die [Prototyp-Platine](../pcbs/prototype/README.md) gehört zu einem früheren Stand und ist in dieser Summe nicht enthalten.
 
-Der Abgleich bestätigt Positionen, Pinbelegung und Entwurfsmasse. Induktivität, Resonanzfrequenz, Lesereichweite und zulässiger Versatz sind am aufgebauten Brett noch zu messen.
+Der Abgleich bestätigt Positionen, Pinbelegung und Entwurfsmasse. Für Induktivität, Resonanzfrequenz, Lesereichweite und zulässigen Versatz enthält das Archiv keine Messwerte.
 
 ## Dateien bearbeiten
 

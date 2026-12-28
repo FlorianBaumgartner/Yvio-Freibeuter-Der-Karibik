@@ -1,5 +1,7 @@
 # Yvio – Freibeuter der Karibik
 
+**Projekt abgeschlossen.** Der Nachbau funktioniert an der Yvio-Konsole wie das Original. Auch mit den selbst kopierten [SD-Karten](software/README.md) startet das Spiel und läuft einwandfrei.
+
 Das Spielbrett für die Yvio-Konsole besteht im Nachbau aus vier bedruckten Leiterplatten. Dieses Archiv zeigt den Weg von der Spulenanordnung in der Konsole über den Testaufbau bis zum zusammengesetzten Brett. Dazu kommen die Modelle der vier Schiffe, Druckvorlagen für das Spielmaterial und Untersuchungen zur SD-Karte.
 
 | [Spulen der Konsole](board/coils/README.md) | [Testplatine](board/pcbs/prototype/README.md) | [Zusammengesetztes Brett](board/README.md) |
@@ -26,9 +28,9 @@ Unter jedem der acht Häfen und vier Warenfelder liegt eine grosse Spule. Zwei L
 | Eine der vier Platinen öffnen | [Altium, EasyEDA und Gerber-Daten](board/pcbs/README.md) |
 | Spielmaterial drucken | [Tableaus und Plättchen](components/cardboard/mb-print/README.md) · [Schiffe](components/ships/README.md) · [weitere Teile](components/README.md) |
 | Vorlagen mit den Entwürfen vergleichen | [Fotos, Scans und Bildquellen](references/README.md) |
-| Die Software untersuchen | [Archive, ELF-Notizen und SD-Kartenversuch](software/README.md) |
+| Die Software untersuchen | [SD-Karten, Spielarchive und ELF-Notizen](software/README.md) |
 
-**Projektstand** · Die Fotos zeigen den mechanischen Aufbau. Ein vollständiger Funktionstest aller Häfen und Warenfelder ist noch nicht dokumentiert. Die bisher manuell vorbereitete FAT16-Karte wurde von der Konsole nicht erkannt. Das SD-Werkzeug ist experimentell und löscht bei Bestätigung das gesamte gewählte Medium.
+**Achtung beim Schreiben einer SD-Karte.** Das [macOS-Skript](software/docs/create-freibeuter-sd.md) löscht nach Bestätigung das gesamte ausgewählte Medium. Nur eine leere oder gesicherte Karte verwenden.
 
 ## Dateien lokal öffnen
 

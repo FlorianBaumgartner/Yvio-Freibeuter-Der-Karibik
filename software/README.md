@@ -1,5 +1,9 @@
 # Yvio-Software
 
+## SD-Karten im Spielbetrieb
+
+Die Yvio-Konsole erkennt die selbst kopierten SD-Karten. «Freibeuter der Karibik» startet damit und läuft auf dem fertigen Nachbau wie auf dem Originalbrett.
+
 ## Archivbestand
 
 | Datei | Inhalt |
@@ -11,12 +15,9 @@
 
 Die ZIPs enthalten Dateien und Verzeichnisse. Partitionsgrenzen und Bootsektoren einer Originalkarte lassen sich daraus allein nicht ablesen. Die [ELF-Notizen zu Partytime](docs/partytime-elf.md) dokumentieren unter anderem Prüfsummen, Einstiegspunkte und Zeichenketten.
 
-## SD-Kartenversuch unter macOS
+## SD-Karten unter macOS vorbereiten
 
 **Achtung, Datenverlust** · Das [Skript](scripts/create_yvio_freibeuter_sd.py) löscht bei Bestätigung das gesamte gewählte Medium. Es benötigt Python ab 3.9, macOS und für einzelne Schritte Administratorrechte.
-
-- **Bestätigt** · Die extrahierten Daten enthalten die erwarteten Einstiegspunkte. Die bisher manuell vorbereitete 512-MB-FAT16-Partition auf einer 4-GB-Karte wurde von der Konsole nicht erkannt.
-- **Offen** · Welche weiteren Eigenschaften für die Erkennung erforderlich sind, ist ungeklärt. Ein erfolgreicher Start mit einer so erstellten Karte ist nicht dokumentiert.
 
 Die Hilfe kann aus dem Repository-Hauptverzeichnis ohne eingelegte Karte aufgerufen werden.
 
@@ -24,7 +25,7 @@ Die Hilfe kann aus dem Repository-Hauptverzeichnis ohne eingelegte Karte aufgeru
 python3 software/scripts/create_yvio_freibeuter_sd.py --help
 ```
 
-Die [Versuchsanleitung](docs/create-freibeuter-sd.md) beschreibt das Entpacken, die Geräteprüfung, den Schreibvorgang und den anschliessenden Dateivergleich. Entpackte Spielverzeichnisse bleiben lokal.
+Die [Anleitung zum SD-Skript](docs/create-freibeuter-sd.md) beschreibt das Entpacken, die Geräteprüfung, den Schreibvorgang und den anschliessenden Dateivergleich. Die dort aufgeführten Formatierungsversuche stammen aus der Entwicklung. Entpackte Spielverzeichnisse bleiben lokal.
 
 Die fünf Tests simulieren die Geräteauskunft und blockieren externe Befehle. Sie prüfen die Abbruchbedingungen ohne Zugriff auf eine SD-Karte.
 

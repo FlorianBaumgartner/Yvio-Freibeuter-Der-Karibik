@@ -1,8 +1,12 @@
-# SD-Kartenversuch unter macOS
+# SD-Karten für Freibeuter der Karibik unter macOS
+
+**Ergebnis im Spielbetrieb.** Die selbst kopierten SD-Karten funktionieren auf der Yvio-Konsole einwandfrei. Das Spiel läuft mit dem fertigen Nachbau wie mit dem Original.
 
 **Datenverlust** · Nach der Bestätigung löscht das [Skript](../scripts/create_yvio_freibeuter_sd.py) den gesamten ausgewählten Datenträger einschliesslich aller Partitionen. Nur eine leere oder gesicherte 4-GB-Testkarte verwenden. Die Originalkarte vor dem Versuch entfernen.
 
-## Bisherige Ergebnisse
+## Frühere Formatierungsversuche
+
+Die folgenden Beobachtungen betreffen einzelne Testkarten aus der Entwicklung.
 
 | Medium | Beobachtung |
 | --- | --- |
@@ -10,7 +14,7 @@
 | 4-GB-Karte mit FAT32 über die gesamte Kapazität | Von der Konsole nicht erkannt |
 | Manuell erstellte FAT16-Partition von 512 MB mit dem Namen `NO NAME` | Ebenfalls nicht erkannt |
 
-Die Ursache ist offen. Ein erfolgreicher Dateivergleich bestätigt die kopierten Daten. Ob die Konsole die Karte erkennt, muss separat getestet werden.
+Bei einer neuen Kopie prüft das Skript die Dateien. Zum abschliessenden Funktionstest die ausgeworfene Karte in die Yvio-Konsole einsetzen und das Spiel starten.
 
 ## Vorbereitung
 

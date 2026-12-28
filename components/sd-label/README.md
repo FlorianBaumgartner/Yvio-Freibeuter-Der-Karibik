@@ -12,4 +12,4 @@ Die Schnittkontur ist ein Rechteck mit abgerundeten Ecken. Beim Aufkleben liegt 
 
 Die [Illustrator-Datei](Yvio_FDK_Sd-Card_Sticker.ai) und die [Photoshop-Datei](Yvio_FDK_Sd-Card_Sticker.psd) sind die Arbeitsstände. Falls Illustrator das Motiv anfordert, die [PNG-Datei](Yvio_FDK_Sd-Card_Sticker.png) im selben Ordner auswählen. Für den Vergleich liegt ein [KI-generierter Entwurf](SD-Card_Sticker_ChatGPT.png) bei.
 
-Für den Inhalt der Karte siehe [Software und SD-Kartenversuch](../../software/README.md).
+Für den Inhalt der Karte siehe [SD-Karten und Spielsoftware](../../software/README.md).
