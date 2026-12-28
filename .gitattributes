@@ -1,27 +1,29 @@
-Software/YVIO[[:space:]]Partytime.zip filter=lfs diff=lfs merge=lfs -text
-Software/Freibeuter_der_Karibik_1.1_Setup.exe filter=lfs diff=lfs merge=lfs -text
-Software/freibeuter_extracted.zip filter=lfs diff=lfs merge=lfs -text
-Panel/GenerativeFill_CMYK.psd filter=lfs diff=lfs merge=lfs -text
-Panel/GenerativeFill_CMYK.ai filter=lfs diff=lfs merge=lfs -text
-Panel/GenerativeFill.psd filter=lfs diff=lfs merge=lfs -text
-Panel/Export/Bitmap_With_Cutline_CMYK.zip filter=lfs diff=lfs merge=lfs -text
-Panel/Export/Bitmap_Only_CMYK.7z filter=lfs diff=lfs merge=lfs -text
-Panel/Export/Bitmap_With_Cutline_CMYK.ai filter=lfs diff=lfs merge=lfs -text
-Scans/BRN94DDF87DF944_000353.pdf filter=lfs diff=lfs merge=lfs -text
-Cardboard/Player_Board/Player_Panel.psd filter=lfs diff=lfs merge=lfs -text
-Gameboard/Coil[[:space:]]Analysis filter=lfs diff=lfs merge=lfs -text
-Gameboard/Prototype_PCB/Yvio_FDK_Prototype_PCB_V1.0.PcbDoc filter=lfs diff=lfs merge=lfs -text
-Gameboard/Coil[[:space:]]Analysis.ai filter=lfs diff=lfs merge=lfs -text
-Gameboard/Prototype_PCB/Prototype_PCB.psd filter=lfs diff=lfs merge=lfs -text
-Gameboard/Prototype_PCB/History/Yvio_FDK_Prototype_PCB_V1.0.~(1).PcbDoc.Zip filter=lfs diff=lfs merge=lfs -text
-Reference[[:space:]]Images/**/*.webp filter=lfs diff=lfs merge=lfs -text
-Reference[[:space:]]Images/**/*.avif filter=lfs diff=lfs merge=lfs -text
-SD-Card[[:space:]]Sticker/Yvio_FDK_Sd-Card_Sticker.psd filter=lfs diff=lfs merge=lfs -text
-Gameboard/Graphics/**/*.psd filter=lfs diff=lfs merge=lfs -text
-Gameboard/Graphics/**/*.png filter=lfs diff=lfs merge=lfs -text
-Gameboard/PCBs/*/Yvio_FDK_Gameboard_*.png filter=lfs diff=lfs merge=lfs -text
-Gameboard/PCBs/**/*.PrjPcb whitespace=cr-at-eol,-blank-at-eof
-output/Yvio-ENIG-Vektoren-*/*.pdf -text -diff
-Reconstruction/**/*.png filter=lfs diff=lfs merge=lfs -text
-Reference[[:space:]]Images/**/*.jpg filter=lfs diff=lfs merge=lfs -text
-Reference[[:space:]]Images/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+# Large sources and exports
+board/artwork/**/*.psd filter=lfs diff=lfs merge=lfs -text
+board/artwork/**/*.png filter=lfs diff=lfs merge=lfs -text
+board/coils/coil-analysis.ai filter=lfs diff=lfs merge=lfs -text
+board/coils/coil-analysis.psd filter=lfs diff=lfs merge=lfs -text
+board/pcbs/*/Yvio_FDK_Gameboard_*.png filter=lfs diff=lfs merge=lfs -text
+board/pcbs/prototype/Prototype_PCB.psd filter=lfs diff=lfs merge=lfs -text
+board/pcbs/prototype/Yvio_FDK_Prototype_PCB_V1.0.PcbDoc filter=lfs diff=lfs merge=lfs -text
+board/reconstruction/*.png filter=lfs diff=lfs merge=lfs -text
+components/cardboard/player-board/Player_Panel.psd filter=lfs diff=lfs merge=lfs -text
+components/panel/GenerativeFill*.psd filter=lfs diff=lfs merge=lfs -text
+components/panel/GenerativeFill_CMYK.ai filter=lfs diff=lfs merge=lfs -text
+components/panel/print/Bitmap_Only_CMYK.7z filter=lfs diff=lfs merge=lfs -text
+components/panel/print/Bitmap_With_Cutline_CMYK.* filter=lfs diff=lfs merge=lfs -text
+components/sd-label/*.psd filter=lfs diff=lfs merge=lfs -text
+references/images/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+references/images/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+references/images/**/*.avif filter=lfs diff=lfs merge=lfs -text
+references/images/**/*.webp filter=lfs diff=lfs merge=lfs -text
+references/scans/board-exposed-coils.pdf filter=lfs diff=lfs merge=lfs -text
+software/archives/*.exe filter=lfs diff=lfs merge=lfs -text
+software/archives/partytime-card.zip filter=lfs diff=lfs merge=lfs -text
+software/archives/freibeuter-extracted.zip filter=lfs diff=lfs merge=lfs -text
+
+# Preserve native CAD line endings
+*_ASCII.PcbDoc -text whitespace=cr-at-eol,-blank-at-eof
+*.PrjPcb -text whitespace=cr-at-eol,-blank-at-eof
+*.dxf -text whitespace=cr-at-eol,-blank-at-eof
+*.pdf binary

@@ -1,13 +1,9 @@
-# Finder, Windows Explorer and draw.io backups
 .DS_Store
+._*
 Thumbs.db
 *.drawio.bkp
+__pycache__/
+*.py[cod]
 
-# Generated previews, superseded mechanical copies and duplicate bundles
-/output/Yvio-Puzzlenocken-Formvarianten.png
-/output/Yvio-Schwalbenschwanz-Entwurf.*
-/output/Yvio-Schwalbenschwanz-Variantenstudie.*
-/output/Yvio-ENIG-Vektorpaket-*.zip
-/output/Yvio-ENIG-Vektoren-*/Yvio-ENIG-Kontrollansicht.png
-/output/Yvio-ENIG-Vektoren-*/Yvio-ENIG-Konturpruefung.png
-/output/Yvio-ENIG-Vektoren-*/Yvio_FDK_Mechanical_*.PcbDoc
+# Local working files, preview renders and superseded exports
+/output/
